@@ -46,6 +46,7 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
 .bubble p,.bubble dt,.bubble .shot,.bubble .facts h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .bubble h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:400 34px/1.1 "Jack Danis Display",sans-serif}
 .bubble h2 img{width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply}
+.bubble .todo{color:#8C95A3;font-style:italic}
 .bubble .place{margin:0 0 22px;color:#5A6478;font-size:14px}
 .bubble .cols{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px}
 .bubble .copy p{margin:0 0 14px}
@@ -88,12 +89,12 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
   </header>
 <canvas id="fog" aria-hidden="true"></canvas>
 <main>
-  <span class="slot"><a class="gm" href="projects/jobs/Quad.html" data-bubble="bubble-quad"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
-  <span class="slot"><a class="gm" href="projects/jobs/Vivrato.html"><img class="ic" src="images/logos/vivrato.png" alt="">Vivrato</a></span>
-  <span class="slot"><a class="gm" href="projects/jobs/ResurgensGaming.html"><img class="ic" src="images/logos/resurgens.png" alt="">Resurgens Gaming</a></span>
-  <span class="slot"><a class="gm" href="projects/jobs/LaSalleNetwork.html"><img class="ic" src="images/logos/lasalle.png" alt="">LaSalle Network</a></span>
+  <span class="slot"><a class="gm" href="#bubble-quad" data-bubble="bubble-quad"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
+  <span class="slot"><a class="gm" href="#bubble-vivrato" data-bubble="bubble-vivrato"><img class="ic" src="images/logos/vivrato.png" alt="">Vivrato</a></span>
+  <span class="slot"><a class="gm" href="#bubble-resurgens" data-bubble="bubble-resurgens"><img class="ic" src="images/logos/resurgens.png" alt="">Resurgens Gaming</a></span>
+  <span class="slot"><a class="gm" href="#bubble-lasalle" data-bubble="bubble-lasalle"><img class="ic" src="images/logos/lasalle.png" alt="">LaSalle Network</a></span>
 </main>
-<!-- Sample work bubble for Quad. Copy is from the current Quad job page; images are placeholders. -->
+<!-- Work bubbles. Copy is from the current job pages; images are placeholders. -->
 <section class="bubble" id="bubble-quad" role="dialog" aria-modal="true" aria-labelledby="bq-title" hidden>
   <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <h2 id="bq-title"><img src="images/logos/quad.png" alt="">Quad</h2>
@@ -114,7 +115,74 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
     </aside>
   </div>
   <div class="links">
-    <a class="gm" href="projects/jobs/Quad.html">Full job page</a>
+    <a class="gm" href="images/JackDanisResume2025.pdf">Résumé</a>
+  </div>
+</section>
+<section class="bubble" id="bubble-vivrato" role="dialog" aria-modal="true" aria-labelledby="bvivrato-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bvivrato-title"><img src="images/logos/vivrato.png" alt="">Vivrato</h2>
+  <p class="place">Chicago, Illinois</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Supporting Vivrato&#8217;s startup phase as a consultant: market research, strategic direction, building the website, and the operational work it takes to launch a new business.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Role</dt><dd>Team Member, Consultant</dd>
+        <dt>Since</dt><dd>Oct 2024</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="images/JackDanisResume2025.pdf">Résumé</a>
+  </div>
+</section>
+<section class="bubble" id="bubble-resurgens" role="dialog" aria-modal="true" aria-labelledby="bresurgens-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bresurgens-title"><img src="images/logos/resurgens.png" alt="">Resurgens Gaming</h2>
+  <p class="place">Chicago, Illinois</p>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Role</dt><dd>Partnership Coordinator</dd>
+        <dt>When</dt><dd>Jun to Oct 2025</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="images/JackDanisResume2025.pdf">Résumé</a>
+  </div>
+</section>
+<section class="bubble" id="bubble-lasalle" role="dialog" aria-modal="true" aria-labelledby="blasalle-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="blasalle-title"><img src="images/logos/lasalle.png" alt="">LaSalle Network</h2>
+  <p class="place">Chicago, Illinois</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Managed every job advert across LinkedIn, Indeed, Dice and other boards, and the relationships between board reps, internal unit leaders and analytics partners.</p>
+      <p>Delivered monthly analytics reports and recommendations to key stakeholders.</p>
+      <p>Opened new data channels and programs that raised ad exposure at no extra cost, growing Indeed applicants 64% year over year.</p>
+      <p>Automated ad-performance tracking and budgeting to support geographic expansion, and designed the transition that gave 50+ recruiters more control over their own ads.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Role</dt><dd>Ad Operations Coordinator</dd>
+        <dt>When</dt><dd>Dec 2024 to May 2025</dd>
+        <dt>Indeed applicants</dt><dd>+64% year over year</dd>
+        <dt>Recruiters supported</dt><dd>50+</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
     <a class="gm" href="images/JackDanisResume2025.pdf">Résumé</a>
   </div>
 </section>
