@@ -71,11 +71,17 @@ addEventListener('pointermove', e => {
   mouse.vx = e.clientX - mouse.x; mouse.vy = e.clientY - mouse.y;
   mouse.x = e.clientX; mouse.y = e.clientY; mouse.in = true;
   const sp = Math.hypot(mouse.vx, mouse.vy);
-  if (sp > 2) { wake.push({x: mouse.x, y: mouse.y, s: Math.min(sp, 40) / 40}); if (wake.length > 40) wake.shift(); }
+  if (sp > 2 && overShadow(mouse.x, mouse.y)) { wake.push({x: mouse.x, y: mouse.y, s: Math.min(sp, 40) / 40}); if (wake.length > 40) wake.shift(); }
   // fast flicks kick the springs so the pills wobble
   btns.forEach(b => { b.ry.v += mouse.vx * 0.25; b.rx.v -= mouse.vy * 0.25; });
 });
 document.addEventListener('pointerleave', () => mouse.in = false);
+
+// is the cursor over a shadow square right now?
+function overShadow(x, y){
+  const i = Math.floor(x / K.cell), j = Math.floor(y / K.cell);
+  return i >= 0 && j >= 0 && i < cols && j < rows && cover[j * cols + i] > 0.06;
+}
 
 function spring(s, target, dt){
   s.v += (K.stiffness * (target - s.p) - K.damping * s.v) * dt;
@@ -121,11 +127,10 @@ function drawShadow(t){
   const ft = t * K.fogSpeed;
   for (const b of btns){
     const r = b.r; if (!r) continue;
-    const lift = b.lift.p;
-    // shadow drops below and slides opposite the tilt
-    const cx = r.left + r.width/2 - b.ry.p * 1.4;
-    const cy = r.top + r.height/2 + 16 + lift * 10 + b.rx.p * 1.4;
-    const w = r.width * (1.02 + lift * 0.04), h = r.height * 0.9;
+    // shadow stays put under the button; only the cursor pushes it
+    const cx = r.left + r.width/2;
+    const cy = r.top + r.height/2 + 16;
+    const w = r.width * 1.02, h = r.height * 0.9;
     const ca = Math.max(0, Math.floor((cx - w/2 - pad) / C)), cb = Math.min(cols-1, Math.ceil((cx + w/2 + pad) / C));
     const ra = Math.max(0, Math.floor((cy - h/2 - pad) / C)), rb = Math.min(rows-1, Math.ceil((cy + h/2 + pad) / C));
     c0 = Math.min(c0, ca); c1 = Math.max(c1, cb); r0 = Math.min(r0, ra); r1 = Math.max(r1, rb);
@@ -138,8 +143,8 @@ function drawShadow(t){
       d += (fbm(x * 0.035 + ft, y * 0.035 - ft * 0.7) - 0.5) * 26 * edge;
       // cursor wake stirs the fog
       for (const p of wake){
-        const q = ((x - p.x)**2 + (y - p.y)**2) / 900;
-        if (q < 6) d += p.s * 14 * Math.exp(-q) * edge;
+        const q = ((x - p.x)**2 + (y - p.y)**2) / 400;
+        if (q < 4) d += p.s * 14 * Math.exp(-q) * edge;
       }
       let c = 1 - (d + F * 0.25) / F;          // 1 inside, 0 past the edge
       c = c < 0 ? 0 : c > 1 ? 1 : c;
