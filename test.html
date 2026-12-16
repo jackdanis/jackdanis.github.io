@@ -132,8 +132,8 @@ function drawShadow(t){
     // doesn't sink far when the cursor is near the top of the page
     const oy = b.rx.p * 1.4;
     const cx = r.left + r.width/2 - b.ry.p * 1.4;
-    const cy = r.top + r.height/2 + 16 + lift * 10 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
-    const w = r.width * (1.02 + lift * 0.04), h = r.height * 0.9;
+    const cy = r.top + r.height/2 + 12 + lift * 10 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
+    const w = r.width * (1.02 + lift * 0.04), h = r.height * 1.04; // taller upward: top edge peeks above the button, bottom drip unchanged
     const ca = Math.max(0, Math.floor((cx - w/2 - pad) / C)), cb = Math.min(cols-1, Math.ceil((cx + w/2 + pad) / C));
     const ra = Math.max(0, Math.floor((cy - h/2 - pad) / C)), rb = Math.min(rows-1, Math.ceil((cy + h/2 + pad) / C));
     c0 = Math.min(c0, ca); c1 = Math.max(c1, cb); r0 = Math.min(r0, ra); r1 = Math.max(r1, rb);
