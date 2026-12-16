@@ -47,10 +47,10 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
 .bubble h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:400 34px/1.1 "Jack Danis Display",sans-serif}
 .bubble h2 img{width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply}
 .bubble .place{margin:0 0 22px;color:#5A6478;font-size:14px}
-.bubble .cols{display:grid;grid-template-columns:1fr 220px;gap:32px}
+.bubble .cols{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px}
 .bubble .copy p{margin:0 0 14px}
-.bubble .shots{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0 4px}
-.bubble .shot{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,#E9EDF1 0 8px,#F4F6F8 8px 16px);
+.bubble .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.bubble .shot{min-width:0;aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,#E9EDF1 0 8px,#F4F6F8 8px 16px);
   display:grid;place-items:center;color:#8C95A3;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .bubble .facts h3{margin:0 0 10px;font:600 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B1F2A}
 .bubble .facts dl{margin:0}
@@ -61,7 +61,15 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
 .bubble .x{position:absolute;top:18px;right:18px;width:44px;height:44px;padding:0;border-radius:50%}
 .bubble .x svg{width:16px;height:16px}
 .gm.x:link,.gm.x{cursor:pointer;border:0}
-@media(max-width:700px){.bubble .cols{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .bubble{padding:28px 22px 24px}
+  .bubble .cols{grid-template-columns:minmax(0,1fr)}
+  /* images become a swipeable carousel on small screens */
+  .bubble .shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin-left:-22px;margin-right:-22px;padding:0 22px 6px;scroll-padding:0 22px;scrollbar-width:none}
+  .bubble .shots::-webkit-scrollbar{display:none}
+  .bubble .shot{flex:0 0 82%;scroll-snap-align:start}
+}
 </style>
 </head>
 <body>
