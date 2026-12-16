@@ -36,6 +36,32 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
 .gm:hover{box-shadow:0 0 0 3px var(--cyan),0 0 18px rgba(21,182,199,.55)}
 .gm:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cyan),0 0 0 5px var(--navy),0 0 18px rgba(21,182,199,.45)}
 .gm:active{background:linear-gradient(var(--bot),var(--top));--shine:.35}
+/* ---- Work bubble (opens from a pill) ---- */
+.bubble{position:fixed;left:50%;top:calc(50% + 28px);z-index:2;width:min(780px,90vw);max-height:calc(100vh - 120px);overflow:auto;
+  padding:36px 40px 32px;border-radius:32px;background:linear-gradient(#fff,#F1F4F7);box-shadow:0 0 0 2px #C8D0DD;
+  color:var(--navy);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  opacity:0;transform:translate(-50%,-50%) scale(.9);pointer-events:none;
+  transition:opacity .28s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.bubble.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.bubble p,.bubble dt,.bubble .shot,.bubble .facts h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.bubble h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:400 34px/1.1 "Jack Danis Display",sans-serif}
+.bubble h2 img{width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply}
+.bubble .place{margin:0 0 22px;color:#5A6478;font-size:14px}
+.bubble .cols{display:grid;grid-template-columns:1fr 220px;gap:32px}
+.bubble .copy p{margin:0 0 14px}
+.bubble .shots{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0 4px}
+.bubble .shot{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,#E9EDF1 0 8px,#F4F6F8 8px 16px);
+  display:grid;place-items:center;color:#8C95A3;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.bubble .facts h3{margin:0 0 10px;font:600 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B1F2A}
+.bubble .facts dl{margin:0}
+.bubble .facts dt{font-size:12px;color:#5A6478}
+.bubble .facts dd{margin:0 0 12px;font:400 17px/1.3 "Jack Danis Display",sans-serif}
+.bubble .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.bubble .links .gm{height:48px;padding:0 26px;font-size:17px}
+.bubble .x{position:absolute;top:18px;right:18px;width:44px;height:44px;padding:0;border-radius:50%}
+.bubble .x svg{width:16px;height:16px}
+.gm.x:link,.gm.x{cursor:pointer;border:0}
+@media(max-width:700px){.bubble .cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -54,11 +80,36 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
   </header>
 <canvas id="fog" aria-hidden="true"></canvas>
 <main>
-  <span class="slot"><a class="gm" href="projects/jobs/Quad.html"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
+  <span class="slot"><a class="gm" href="projects/jobs/Quad.html" data-bubble="bubble-quad"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
   <span class="slot"><a class="gm" href="projects/jobs/Vivrato.html"><img class="ic" src="images/logos/vivrato.png" alt="">Vivrato</a></span>
   <span class="slot"><a class="gm" href="projects/jobs/ResurgensGaming.html"><img class="ic" src="images/logos/resurgens.png" alt="">Resurgens Gaming</a></span>
   <span class="slot"><a class="gm" href="projects/jobs/LaSalleNetwork.html"><img class="ic" src="images/logos/lasalle.png" alt="">LaSalle Network</a></span>
 </main>
+<!-- Sample work bubble for Quad. Copy is from the current Quad job page; images are placeholders. -->
+<section class="bubble" id="bubble-quad" role="dialog" aria-modal="true" aria-labelledby="bq-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bq-title"><img src="images/logos/quad.png" alt="">Quad</h2>
+  <p class="place">Sussex, Wisconsin</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Researches, designs and deploys AI workflow projects across every internal team, working with team executives and subject experts to build AI solutions for multiple business verticals.</p>
+      <p>As Business Analyst: scoped workflows for internal and external clients, outlined AI considerations for the ContentX MarTech platform, built product and technical mockups and feasibility studies, and owned the release of an AI solution that closed a gap in a client&#8217;s workflow.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Role</dt><dd>AI Admin, Strategy, Dev &amp; Implementation</dd>
+        <dt>Since</dt><dd>Aug 2026</dd>
+        <dt>Before that</dt><dd>Business Analyst, Client Technology (Jan to Aug 2026)</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="projects/jobs/Quad.html">Full job page</a>
+    <a class="gm" href="images/JackDanisResume2025.pdf">Résumé</a>
+  </div>
+</section>
 <script>
 // ---- Tuning knobs ----
 const K = {
@@ -91,7 +142,7 @@ addEventListener('pointermove', e => {
   const sp = Math.hypot(mouse.vx, mouse.vy);
   if (sp > 2 && overShadow(mouse.x, mouse.y)) { wake.push({x: mouse.x, y: mouse.y, s: Math.min(sp, 40) / 40}); if (wake.length > 40) wake.shift(); }
   // fast flicks kick the springs so the pills wobble
-  btns.forEach(b => { b.ry.v += mouse.vx * 0.25; b.rx.v -= mouse.vy * 0.25; });
+  if (!reduce) btns.forEach(b => { b.ry.v += mouse.vx * 0.25; b.rx.v -= mouse.vy * 0.25; });
 });
 document.addEventListener('pointerleave', () => mouse.in = false);
 
@@ -129,6 +180,11 @@ function resize(){
 addEventListener('resize', resize);
 addEventListener('scroll', measure, {passive: true});
 
+// distance from a point to a rounded rectangle (a pill is r = h/2)
+function rrDist(px, py, cx, cy, w, h, r){
+  const qx = Math.abs(px - cx) - w/2 + r, qy = Math.abs(py - cy) - h/2 + r;
+  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+}
 // distance from a point to a pill (capsule) shape
 function pillDist(px, py, cx, cy, w, h){
   const r = h / 2, half = Math.max(w / 2 - r, 0);
@@ -151,17 +207,24 @@ function drawShadow(t){
     const oy = b.rx.p * 1.4;
     const cx = r.left + r.width/2 - b.ry.p * 1.4;
     const cy = r.top + r.height/2 + 12 + lift * 10 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
-    const w = r.width * (1.02 + lift * 0.04), h = r.height * 1.04; // taller upward: top edge peeks above the button, bottom drip unchanged
-    const ca = Math.max(0, Math.floor((cx - w/2 - pad) / C)), cb = Math.min(cols-1, Math.ceil((cx + w/2 + pad) / C));
-    const ra = Math.max(0, Math.floor((cy - h/2 - pad) / C)), rb = Math.min(rows-1, Math.ceil((cy + h/2 + pad) / C));
+    let w = r.width * (1.02 + lift * 0.04), h = r.height * 1.04; // taller upward: top edge peeks above the button, bottom drip unchanged
+    let scx = cx, scy = cy, rad = h / 2;
+    // coalesce: every pill's shadow slides and grows into the bubble's shadow
+    if (M.m > 0 && M.target){
+      const e = ease(M.m), T = M.target;
+      scx += (T.cx - scx) * e; scy += (T.cy - scy) * e;
+      w += (T.w - w) * e; h += (T.h - h) * e; rad += (T.r - rad) * e;
+    }
+    const ca = Math.max(0, Math.floor((scx - w/2 - pad) / C)), cb = Math.min(cols-1, Math.ceil((scx + w/2 + pad) / C));
+    const ra = Math.max(0, Math.floor((scy - h/2 - pad) / C)), rb = Math.min(rows-1, Math.ceil((scy + h/2 + pad) / C));
     c0 = Math.min(c0, ca); c1 = Math.max(c1, cb); r0 = Math.min(r0, ra); r1 = Math.max(r1, rb);
     for (let j = ra; j <= rb; j++) for (let i = ca; i <= cb; i++){
       const x = (i + .5) * C, y = (j + .5) * C;
-      let d = pillDist(x, y, cx, cy, w, h);
+      let d = rrDist(x, y, scx, scy, w, h, rad);
       if (d > pad) continue;
       // fog: noise only matters near the edge, the core stays solid
       const edge = Math.max(0, 1 - Math.abs(d - F*0.3) / F);
-      d += (fbm(x * 0.035 + ft, y * 0.035 - ft * 0.7) - 0.5) * 26 * edge;
+      if (edge > 0) d += (fbm(x * 0.035 + ft, y * 0.035 - ft * 0.7) - 0.5) * 26 * edge;
       // cursor wake stirs the fog
       for (const p of wake){
         const q = ((x - p.x)**2 + (y - p.y)**2) / 400;
@@ -199,9 +262,13 @@ function frame(now){
     // idle breathing, each pill on its own phase
     tx += Math.sin(t * 0.9 + b.phase) * 2.2;
     ty += Math.cos(t * 0.7 + b.phase * 1.3) * 1.6;
+    if (reduce) tx = ty = 0; // still pills for people who turn motion off
     spring(b.ry, tx, dt); spring(b.rx, -ty, dt); spring(b.lift, b.hover ? 1 : 0, dt);
     const ry = b.ry.p, rx = b.rx.p, L = b.lift.p;
-    b.el.style.transform = `translateY(${-L * 4}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${1 + L * 0.04})`;
+    // Galaxy-style exit: the picked pill pops, the rest shrink as they fade
+    const sc = (1 + L * 0.04) * (b.picked ? 1 + 0.16 * Math.sin(Math.PI * Math.min(b.pop, 1)) : 0.8 + 0.2 * b.fade);
+    b.el.style.opacity = b.fade;
+    b.el.style.transform = `translateY(${-L * 4}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`;
     // light comes from upper left; the hotspot and shine move with the turn
     b.el.style.setProperty('--lx', `${50 - ry * 3}%`);
     b.el.style.setProperty('--ly', `${28 + rx * 3}%`);
@@ -209,15 +276,70 @@ function frame(now){
     b.el.style.setProperty('--sy', `${rx * 0.6}px`);
     b.el.style.setProperty('--edge', `${Math.min(0.15, (Math.abs(rx) + Math.abs(ry)) / 100)}`);
   }
+  runTweens(now);
   for (let i = wake.length - 1; i >= 0; i--){ wake[i].s *= 0.94; if (wake[i].s < 0.02) wake.splice(i, 1); }
   mouse.vx *= 0.8; mouse.vy *= 0.8;
   drawShadow(t);
   requestAnimationFrame(frame);
 }
 
+// ---- Bubble transition ----
+const M = {m: 0, target: null, open: null};
+btns.forEach(b => { b.fade = 1; b.pop = 0; b.picked = false; });
+function ease(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
+const tweens = [];
+function tween(o, k, to, dur, delay = 0){
+  const start = performance.now() + delay;
+  for (let i = tweens.length - 1; i >= 0; i--) if (tweens[i].o === o && tweens[i].k === k) tweens.splice(i, 1);
+  tweens.push({o, k, from: null, to, start, dur});
+}
+function runTweens(now){
+  for (let i = tweens.length - 1; i >= 0; i--){
+    const tw = tweens[i]; if (now < tw.start) continue;
+    if (tw.from === null) tw.from = tw.o[tw.k];
+    const p = Math.min(1, (now - tw.start) / tw.dur);
+    tw.o[tw.k] = tw.from + (tw.to - tw.from) * p;
+    if (p >= 1) tweens.splice(i, 1);
+  }
+}
+function bubbleTarget(el){
+  return {cx: innerWidth / 2, cy: (innerHeight + 57) / 2 + 18, w: el.offsetWidth * 1.02, h: el.offsetHeight, r: 32};
+}
+function openBubble(id, picked){
+  const el = document.getElementById(id); if (!el || M.open) return;
+  el.hidden = false; M.open = el; M.target = bubbleTarget(el);
+  const D = reduce ? 0 : 1;
+  btns.forEach((b, i) => {
+    b.picked = b === picked; b.pop = 0; b.el.style.pointerEvents = 'none';
+    if (b.picked){ tween(b, 'pop', 1, 320 * D); tween(b, 'fade', 0, 220 * D, 160 * D); }
+    else tween(b, 'fade', 0, 240 * D, 40 * i * D);
+  });
+  tween(M, 'm', 1, 720 * D, 120 * D);
+  setTimeout(() => { el.classList.add('show'); el.querySelector('.x').focus(); }, 640 * D);
+}
+function closeBubble(){
+  const el = M.open; if (!el) return;
+  const D = reduce ? 0 : 1;
+  el.classList.remove('show');
+  tween(M, 'm', 0, 640 * D, 120 * D);
+  btns.forEach((b, i) => { tween(b, 'fade', 1, 280 * D, (420 + 50 * i) * D); });
+  setTimeout(() => {
+    el.hidden = true; M.open = null;
+    btns.forEach(b => { b.picked = false; b.pop = 0; b.el.style.pointerEvents = ''; });
+  }, 800 * D);
+}
+btns.forEach(b => {
+  const id = b.el.dataset.bubble; if (!id) return;
+  b.el.addEventListener('click', e => { e.preventDefault(); openBubble(id, b); });
+});
+document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('click', closeBubble));
+addEventListener('keydown', e => { if (e.key === 'Escape') closeBubble(); });
+addEventListener('pointerdown', e => { if (M.open && M.open.classList.contains('show') && !M.open.contains(e.target)) closeBubble(); });
+addEventListener('resize', () => { if (M.open) M.target = bubbleTarget(M.open); });
+
 resize();
 document.fonts.ready.then(measure);
-if (reduce) drawShadow(0); else requestAnimationFrame(frame);
+requestAnimationFrame(frame);
 </script>
       <script>
     (function () {
