@@ -12,7 +12,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff}
 #fog{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:56px 64px;padding:64px;perspective:700px}
+main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:56px 64px;padding:64px;perspective:700px}
+/* roles and collections share one flow for now; layout comes later */
+.roles,.collections{display:contents}
+.collections .gm{height:48px;padding:0 26px;font-size:17px}
 .slot{display:block}
 /* Glossy menu pill, Large (Design Book spec) */
 .gm{--top:#fff;--bot:#E9EDF1;--ring:#C8D0DD;--shine:.95;--lx:50%;--ly:30%;--sx:0px;--sy:0px;--edge:0;
@@ -47,6 +50,7 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
 .bubble h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:400 34px/1.1 "Jack Danis Display",sans-serif}
 .bubble h2 img{width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply}
 .bubble .todo{color:#8C95A3;font-style:italic}
+.bubble .gm.off{opacity:.45;pointer-events:none}
 .bubble .place{margin:0 0 22px;color:#5A6478;font-size:14px}
 .bubble .cols{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px}
 .bubble .copy p{margin:0 0 14px}
@@ -89,10 +93,20 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
   </header>
 <canvas id="fog" aria-hidden="true"></canvas>
 <main>
+<div class="roles">
   <span class="slot"><a class="gm" href="#bubble-quad" data-bubble="bubble-quad"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
   <span class="slot"><a class="gm" href="#bubble-vivrato" data-bubble="bubble-vivrato"><img class="ic" src="images/logos/vivrato.png" alt="">Vivrato</a></span>
   <span class="slot"><a class="gm" href="#bubble-resurgens" data-bubble="bubble-resurgens"><img class="ic" src="images/logos/resurgens.png" alt="">Resurgens Gaming</a></span>
   <span class="slot"><a class="gm" href="#bubble-lasalle" data-bubble="bubble-lasalle"><img class="ic" src="images/logos/lasalle.png" alt="">LaSalle Network</a></span>
+  <span class="slot"><a class="gm" href="#bubble-volley" data-bubble="bubble-volley"><img class="ic" src="images/logos/volley.png" alt="">Volley Solutions</a></span>
+</div>
+<div class="collections">
+  <span class="slot"><a class="gm" href="#bubble-precollege" data-bubble="bubble-precollege">Pre-College Projects</a></span>
+  <span class="slot"><a class="gm" href="#bubble-college" data-bubble="bubble-college">College Projects</a></span>
+  <span class="slot"><a class="gm" href="#bubble-personal" data-bubble="bubble-personal">Personal Projects</a></span>
+  <span class="slot"><a class="gm" href="#bubble-webski" data-bubble="bubble-webski">Web Ski</a></span>
+  <span class="slot"><a class="gm" href="#bubble-freelance" data-bubble="bubble-freelance">Freelance Work</a></span>
+</div>
 </main>
 <!-- Work bubbles. Copy is from the current job pages; images are placeholders. -->
 <section class="bubble" id="bubble-quad" role="dialog" aria-modal="true" aria-labelledby="bq-title" hidden>
@@ -110,7 +124,7 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
       <dl>
         <dt>Role</dt><dd>AI Admin, Strategy, Dev &amp; Implementation</dd>
         <dt>Since</dt><dd>Aug 2026</dd>
-        <dt>Before that</dt><dd>Business Analyst, Client Technology</dd>
+        <dt>Prior Role</dt><dd>Business Analyst, Client Technology</dd>
       </dl>
     </aside>
   </div>
@@ -185,6 +199,137 @@ main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex
   </div>
   <div class="links">
     <a class="gm" href="https://thelasallenetwork.com/" target="_blank" rel="noopener">Website</a>
+  </div>
+</section>
+<section class="bubble" id="bubble-volley" role="dialog" aria-modal="true" aria-labelledby="bvolley-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bvolley-title"><img src="images/logos/volley.png" alt="">Volley Solutions</h2>
+  <p class="place">Chicago, Illinois</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Created graphics, video and imagery for clients across a wide range of industries, built platforms and automations for data-driven marketing, set up Google Analytics, kept client sites current, and went on site to gather content and refine each brand.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Role</dt><dd>Account Manager</dd>
+        <dt>When</dt><dd>Jun 2023 to Dec 2024</dd>
+        <dt>Clients</dt><dd>Greenscape, Kane County Materials, 2 Sisters Farm</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://youtu.be/epfxQAtsuj4" target="_blank" rel="noopener">Greenscape reach</a>
+    <a class="gm" href="https://youtu.be/FP2x-jNhao4" target="_blank" rel="noopener">Greenscape remodels</a>
+    <a class="gm" href="https://youtu.be/eEcB1iitvyk" target="_blank" rel="noopener">Kane County brand</a>
+    <a class="gm" href="https://youtu.be/-usny1rMoCY" target="_blank" rel="noopener">Kane County sale</a>
+    <a class="gm" href="https://youtu.be/nBhcv13qwNM" target="_blank" rel="noopener">2 Sisters Farm</a>
+  </div>
+</section>
+<!-- Collection template: fill in description, images, facts and links -->
+<section class="bubble" id="bubble-precollege" role="dialog" aria-modal="true" aria-labelledby="bprecollege-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bprecollege-title">Pre-College Projects</h2>
+  <p class="place">Collection</p>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Projects</dt><dd class="todo">To add</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <span class="gm off">Link to add</span>
+  </div>
+</section>
+<!-- Collection template: fill in description, images, facts and links -->
+<section class="bubble" id="bubble-college" role="dialog" aria-modal="true" aria-labelledby="bcollege-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bcollege-title">College Projects</h2>
+  <p class="place">Collection</p>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Projects</dt><dd class="todo">To add</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <span class="gm off">Link to add</span>
+  </div>
+</section>
+<!-- Collection template: fill in description, images, facts and links -->
+<section class="bubble" id="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bpersonal-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bpersonal-title">Personal Projects</h2>
+  <p class="place">Collection</p>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Projects</dt><dd class="todo">To add</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <span class="gm off">Link to add</span>
+  </div>
+</section>
+<!-- Collection template: fill in description, images, facts and links -->
+<section class="bubble" id="bubble-webski" role="dialog" aria-modal="true" aria-labelledby="bwebski-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bwebski-title">Web Ski</h2>
+  <p class="place">Collection</p>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Projects</dt><dd class="todo">To add</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <span class="gm off">Link to add</span>
+  </div>
+</section>
+<!-- Collection template: fill in description, images, facts and links -->
+<section class="bubble" id="bubble-freelance" role="dialog" aria-modal="true" aria-labelledby="bfreelance-title" hidden>
+  <button class="gm x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="bfreelance-title">Freelance Work</h2>
+  <p class="place">Collection</p>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Projects</dt><dd class="todo">To add</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <span class="gm off">Link to add</span>
   </div>
 </section>
 <script>
