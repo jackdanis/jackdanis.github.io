@@ -28,6 +28,8 @@ main{position:relative;z-index:1;min-height:100%;display:flex;flex-wrap:wrap;ali
 .gm::before{content:"";position:absolute;inset:0;border-radius:inherit;
   background:radial-gradient(120px 50px at var(--lx) var(--ly),rgba(255,255,255,.85),rgba(255,255,255,0) 70%);
   pointer-events:none;z-index:-1}
+/* job logo to the left of the label */
+.gm .ic{width:30px;height:30px;margin:0 12px 0 -10px;object-fit:contain;flex:none;mix-blend-mode:multiply}
 .gm:hover{box-shadow:0 0 0 3px var(--cyan),0 0 18px rgba(21,182,199,.55)}
 .gm:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cyan),0 0 0 5px var(--navy),0 0 18px rgba(21,182,199,.45)}
 .gm:active{background:linear-gradient(var(--bot),var(--top));--shine:.35}
@@ -36,7 +38,7 @@ main{position:relative;z-index:1;min-height:100%;display:flex;flex-wrap:wrap;ali
 <body>
 <canvas id="fog" aria-hidden="true"></canvas>
 <main>
-  <span class="slot"><a class="gm" href="projects/jobs/Quad.html">Quad</a></span>
+  <span class="slot"><a class="gm" href="projects/jobs/Quad.html"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
   <span class="slot"><a class="gm" href="projects/jobs/Vivrato.html">Vivrato</a></span>
   <span class="slot"><a class="gm" href="projects/jobs/ResurgensGaming.html">Resurgens Gaming</a></span>
   <span class="slot"><a class="gm" href="projects/jobs/LaSalleNetwork.html">LaSalle Network</a></span>
