@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Test | Jack Danis</title>
+<link rel="stylesheet" href="style.css">
 <style>
 @font-face{font-family:"Jack Danis Display";src:url(fonts/JackDanisDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--navy:#1B2A4A;--navy-deep:#0E172B;--cyan:#15B6C7}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff}
 #fog{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;min-height:100%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:56px 64px;padding:64px;perspective:700px}
+main{position:relative;z-index:1;min-height:calc(100vh - 57px);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:56px 64px;padding:64px;perspective:700px}
 .slot{display:block}
 /* Glossy menu pill, Large (Design Book spec) */
 .gm{--top:#fff;--bot:#E9EDF1;--ring:#C8D0DD;--shine:.95;--lx:50%;--ly:30%;--sx:0px;--sy:0px;--edge:0;
@@ -30,12 +31,27 @@ main{position:relative;z-index:1;min-height:100%;display:flex;flex-wrap:wrap;ali
   pointer-events:none;z-index:-1}
 /* job logo to the left of the label */
 .gm .ic{width:24px;height:24px;margin:0 9px 0 -4px;object-fit:contain;flex:none;mix-blend-mode:multiply}
+/* keep the site stylesheet's link colours off the pills */
+.gm:link,.gm:visited{color:var(--navy)}
 .gm:hover{box-shadow:0 0 0 3px var(--cyan),0 0 18px rgba(21,182,199,.55)}
 .gm:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cyan),0 0 0 5px var(--navy),0 0 18px rgba(21,182,199,.45)}
 .gm:active{background:linear-gradient(var(--bot),var(--top));--shine:.35}
 </style>
 </head>
 <body>
+<header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="Jack Danis, home"><img src="images/Logo.png" alt="Jack" width="63" height="26"></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="portfolio.html" aria-current="page">Work</a></li>
+          <li><a href="aboutme.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 <canvas id="fog" aria-hidden="true"></canvas>
 <main>
   <span class="slot"><a class="gm" href="projects/jobs/Quad.html"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
@@ -203,5 +219,15 @@ resize();
 document.fonts.ready.then(measure);
 if (reduce) drawShadow(0); else requestAnimationFrame(frame);
 </script>
+      <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      var toggle = header.querySelector('.nav-toggle');
+      toggle.addEventListener('click', function () {
+        toggle.setAttribute('aria-expanded', header.classList.toggle('nav-open'));
+      });
+    })();
+  </script>
+
 </body>
 </html>
