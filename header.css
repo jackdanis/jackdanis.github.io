@@ -1,12 +1,11 @@
-/* Site header: Jack logo + tabs as postcard cards hanging from a navy rail.
+/* Site header: Jack logo + tabs as postcard cards hanging from the top of the screen.
    The current page hangs lowest; hovering a tab drops it partway with a little spring. */
 @font-face{font-family:"Jack Danis Display";src:url(fonts/JackDanisDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 .jd-header{position:sticky;top:0;z-index:50;display:flex;align-items:flex-start;justify-content:space-between;height:64px;padding:0 40px;box-sizing:border-box;background:none;border:0;pointer-events:none}
-.jd-header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#1B2A4A}
 .jd-header>*{pointer-events:auto}
 .jd-mark,.jd-mark:hover{display:flex;align-items:center;margin-top:11px;text-decoration:none;border:0;background:none}
 .jd-mark img{display:block;height:42px;width:auto}
-.jd-header .jd-seg{position:static;display:flex;flex:0 0 auto;align-items:flex-start;gap:10px;margin:3px 0 0;padding:0;background:none;box-shadow:none;text-align:left;z-index:auto}
+.jd-header .jd-seg{position:static;display:flex;flex:0 0 auto;align-items:flex-start;gap:10px;margin:0;padding:0;background:none;box-shadow:none;text-align:left;z-index:auto}
 .jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{position:relative;display:flex;align-items:flex-end;justify-content:center;width:96px;height:58px;padding:0 0 11px;box-sizing:border-box;border:0;
   background:#F6F0DF url(images/test/paper.png) 0 0/256px;border-radius:0 0 10px 10px;color:#1B2A4A;text-decoration:none;font:400 16px/1 "Jack Danis Display",sans-serif;letter-spacing:0;
   box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #D9CBA4,inset 0 2px 4px rgba(14,23,43,.12),0 4px 8px rgba(14,23,43,.12);
