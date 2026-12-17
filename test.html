@@ -110,18 +110,18 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 }
 /* ---- Header: wordmark + segmented page switcher (Design Book style) ---- */
 .jd-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 40px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #C8D0DD}
-.jd-mark{font:400 24px/1 "Jack Danis Display",sans-serif;color:var(--navy);text-decoration:none;letter-spacing:.01em}
+.jd-mark{display:flex;align-items:center;text-decoration:none}.jd-mark img{display:block;height:42px;width:auto}
 .jd-seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:linear-gradient(#E3E8EE,#F7F9FB);box-shadow:inset 0 1px 3px rgba(14,23,43,.18),0 0 0 2px #C8D0DD}
 .jd-seg a{display:flex;align-items:center;height:36px;padding:0 18px;border-radius:999px;font:400 16px/1 "Jack Danis Display",sans-serif;color:var(--navy);text-decoration:none;transition:background .2s,box-shadow .2s,color .2s}
 .jd-seg a:hover{background:rgba(255,255,255,.6)}
 .jd-seg a[aria-current=page]{color:#6B1F2A;background:linear-gradient(#fff,#E9EDF1);box-shadow:0 0 0 1.5px #C8D0DD,0 2px 6px rgba(14,23,43,.18)}
 .jd-seg a:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cyan),0 0 0 5px var(--navy)}
-@media(max-width:560px){.jd-header{padding:0 14px}.jd-mark{font-size:19px}.jd-seg a{height:32px;padding:0 11px;font-size:14px}}
+@media(max-width:560px){.jd-header{padding:0 14px}.jd-mark img{height:34px}.jd-seg a{height:32px;padding:0 11px;font-size:14px}}
 </style>
 </head>
 <body>
 <header class="jd-header">
-  <a class="jd-mark" href="index.html" aria-label="Jack Danis, home">Jack Danis</a>
+  <a class="jd-mark" href="index.html" aria-label="Jack Danis, home"><img src="images/Logo.png" alt="Jack" width="101" height="42"></a>
   <nav class="jd-seg" aria-label="Main">
     <a href="test.html" aria-current="page">Work</a>
     <a href="aboutme.html">About</a>
