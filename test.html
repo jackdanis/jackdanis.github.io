@@ -672,9 +672,24 @@ function closeBubble(){
     btns.forEach(b => { b.picked = false; b.pop = 0; b.el.style.pointerEvents = ''; });
   }, 800 * D);
 }
+// click sound for the main job buttons only (not collections, sub-buttons or header)
+const clickSnd = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, buf = null, raw = null;
+  fetch('sounds/job-click.wav').then(r => r.arrayBuffer()).then(a => raw = a).catch(() => {});
+  return () => {
+    try {
+      if (!AC || !raw) return;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume();
+      const go = () => { const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(); };
+      if (buf) go(); else ctx.decodeAudioData(raw.slice(0), d => { buf = d; go(); });
+    } catch (e) {}
+  };
+})();
 btns.forEach(b => {
   const id = b.el.dataset.bubble; if (!id) return;
-  b.el.addEventListener('click', e => { e.preventDefault(); openBubble(id, b); });
+  const job = !!b.el.closest('.win');
+  b.el.addEventListener('click', e => { e.preventDefault(); if (job) clickSnd(); openBubble(id, b); });
 });
 // client windows: the open bubble fades out, its shadow reshapes, the client window fades in; back reverses
 function swapBubble(id){
