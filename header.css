@@ -3,11 +3,11 @@
 @font-face{font-family:"Jack Danis Display";src:url(fonts/JackDanisDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 .jd-header{position:sticky;top:0;z-index:50;display:flex;align-items:flex-start;justify-content:space-between;height:64px;padding:0 40px;box-sizing:border-box;background:none;border:0;pointer-events:none}
 .jd-header>*{pointer-events:auto}
-.jd-mark,.jd-mark:hover{display:flex;align-items:flex-end;justify-content:center;width:140px;height:66px;padding:0 0 10px;box-sizing:border-box;text-decoration:none;border:0;border-radius:0 0 12px 12px;
+.jd-mark,.jd-mark:hover{display:flex;align-items:flex-end;justify-content:center;width:140px;height:90px;margin-top:-24px;padding:0 0 10px;box-sizing:border-box;text-decoration:none;border:0;border-radius:0 0 12px 12px;
   background:#F6F0DF url(images/test/paper.png) 0 0/256px;box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #D9CBA4,inset 0 2px 4px rgba(14,23,43,.12),0 6px 12px rgba(14,23,43,.16)}
 .jd-mark img{display:block;height:42px;width:auto}
 .jd-header .jd-seg{position:static;display:flex;flex:0 0 auto;align-items:flex-start;gap:10px;margin:0;padding:0;background:none;box-shadow:none;text-align:left;z-index:auto}
-.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{position:relative;display:flex;align-items:flex-end;justify-content:center;width:96px;height:58px;padding:0 0 11px;box-sizing:border-box;border:0;
+.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{position:relative;display:flex;align-items:flex-end;justify-content:center;width:96px;height:82px;margin-top:-24px;padding:0 0 11px;box-sizing:border-box;border:0;
   background:#F6F0DF url(images/test/paper.png) 0 0/256px;border-radius:0 0 10px 10px;color:#1B2A4A;text-decoration:none;font:400 16px/1 "Jack Danis Display",sans-serif;letter-spacing:0;
   box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #D9CBA4,inset 0 2px 4px rgba(14,23,43,.12),0 4px 8px rgba(14,23,43,.12);
   transform:translateY(-18px);transition:transform .45s cubic-bezier(.34,1.7,.5,1)}
@@ -15,4 +15,4 @@
 .jd-header .jd-seg a[aria-current=page]{transform:translateY(0);color:#6B1F2A;box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #6B1F2A,inset 0 2px 4px rgba(14,23,43,.12),0 6px 12px rgba(14,23,43,.16)}
 .jd-header .jd-seg a:focus-visible{outline:none;transform:translateY(-10px);box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #15B6C7,0 0 0 3px #15B6C7}
 @media(prefers-reduced-motion:reduce){.jd-header .jd-seg a{transition:none}}
-@media(max-width:560px){.jd-header{padding:0 12px}.jd-mark,.jd-mark:hover{width:84px;height:52px;padding-bottom:9px}.jd-mark img{height:28px}.jd-header .jd-seg{gap:5px}.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{width:62px;height:54px;padding-bottom:10px;font-size:13px}}
+@media(max-width:560px){.jd-header{padding:0 12px}.jd-mark,.jd-mark:hover{width:84px;height:76px;padding-bottom:9px}.jd-mark img{height:28px}.jd-header .jd-seg{gap:5px}.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{width:62px;height:78px;padding-bottom:10px;font-size:13px}}
