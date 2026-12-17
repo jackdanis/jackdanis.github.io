@@ -1,11 +1,18 @@
-/* Site header: Jack logo + segmented page switcher (from the Work test page) */
+/* Site header: Jack logo + tabs as postcard cards hanging from a navy rail.
+   The current page hangs lowest; hovering a tab drops it partway with a little spring. */
 @font-face{font-family:"Jack Danis Display";src:url(fonts/JackDanisDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-.jd-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 40px;box-sizing:border-box;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #C8D0DD}
-.jd-mark,.jd-mark:hover{display:flex;align-items:center;text-decoration:none;border:0;background:none}
+.jd-header{position:sticky;top:0;z-index:50;display:flex;align-items:flex-start;justify-content:space-between;height:64px;padding:0 40px;box-sizing:border-box;background:none;border:0;pointer-events:none}
+.jd-header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#1B2A4A}
+.jd-header>*{pointer-events:auto}
+.jd-mark,.jd-mark:hover{display:flex;align-items:center;margin-top:11px;text-decoration:none;border:0;background:none}
 .jd-mark img{display:block;height:42px;width:auto}
-.jd-header .jd-seg{position:static;flex:0 0 auto;justify-content:flex-start;text-align:left;z-index:auto;display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:linear-gradient(#E3E8EE,#F7F9FB);box-shadow:inset 0 1px 3px rgba(14,23,43,.18),0 0 0 2px #C8D0DD}
-.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{display:flex;align-items:center;height:36px;padding:0 18px;border:0;border-radius:999px;font:400 16px/1 "Jack Danis Display",sans-serif;letter-spacing:0;color:#1B2A4A;text-decoration:none;background:none;transition:background .2s,box-shadow .2s,color .2s}
-.jd-header .jd-seg a:hover{background:rgba(255,255,255,.6);color:#1B2A4A;border:0}
-.jd-header .jd-seg a[aria-current=page]{color:#6B1F2A;background:linear-gradient(#fff,#E9EDF1);box-shadow:0 0 0 1.5px #C8D0DD,0 2px 6px rgba(14,23,43,.18)}
-.jd-header .jd-seg a:focus-visible{outline:none;box-shadow:0 0 0 3px #15B6C7,0 0 0 5px #1B2A4A}
-@media(max-width:560px){.jd-header{padding:0 12px}.jd-mark img{height:32px}.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{height:32px;padding:0 9px;font-size:14px}}
+.jd-header .jd-seg{position:static;display:flex;flex:0 0 auto;align-items:flex-start;gap:10px;margin:3px 0 0;padding:0;background:none;box-shadow:none;text-align:left;z-index:auto}
+.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{position:relative;display:flex;align-items:flex-end;justify-content:center;width:96px;height:58px;padding:0 0 11px;box-sizing:border-box;border:0;
+  background:#F6F0DF url(images/test/paper.png) 0 0/256px;border-radius:0 0 10px 10px;color:#1B2A4A;text-decoration:none;font:400 16px/1 "Jack Danis Display",sans-serif;letter-spacing:0;
+  box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #D9CBA4,inset 0 2px 4px rgba(14,23,43,.12),0 4px 8px rgba(14,23,43,.12);
+  transform:translateY(-18px);transition:transform .45s cubic-bezier(.34,1.7,.5,1)}
+.jd-header .jd-seg a:hover{transform:translateY(-10px);border:0;color:#1B2A4A}
+.jd-header .jd-seg a[aria-current=page]{transform:translateY(0);color:#6B1F2A;box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #6B1F2A,inset 0 2px 4px rgba(14,23,43,.12),0 6px 12px rgba(14,23,43,.16)}
+.jd-header .jd-seg a:focus-visible{outline:none;transform:translateY(-10px);box-shadow:inset 0 0 0 4px #F6F0DF,inset 0 0 0 5px #15B6C7,0 0 0 3px #15B6C7}
+@media(prefers-reduced-motion:reduce){.jd-header .jd-seg a{transition:none}}
+@media(max-width:560px){.jd-header{padding:0 12px}.jd-mark img{height:32px}.jd-header .jd-seg{gap:5px}.jd-header .jd-seg a,.jd-header .jd-seg a:link,.jd-header .jd-seg a:visited{width:66px;height:54px;padding-bottom:10px;font-size:13px}}
