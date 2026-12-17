@@ -493,10 +493,14 @@ function spring(s, target, dt){
 
 // ---- Value noise for the fog edge ----
 function hash(x, y){ const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
+const NTAB = new Float32Array(256 * 256); // same hash values, worked out once at load
+for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) NTAB[y*256 + x] = hash(x, y);
 function noise(x, y){
   const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
   const u = xf*xf*(3-2*xf), v = yf*yf*(3-2*yf);
-  const a = hash(xi,yi), b = hash(xi+1,yi), c = hash(xi,yi+1), d = hash(xi+1,yi+1);
+  // corner values come from a pre-built 256x256 table instead of four sine calls
+  const X = xi & 255, Y = yi & 255, X1 = (X + 1) & 255, Y1 = (Y + 1) & 255;
+  const a = NTAB[Y*256 + X], b = NTAB[Y*256 + X1], c = NTAB[Y1*256 + X], d = NTAB[Y1*256 + X1];
   return a + (b-a)*u + (c-a)*v + (a-b-c+d)*u*v;
 }
 function fbm(x, y){ return noise(x,y)*0.65 + noise(x*2.1+5.2, y*2.1+1.3)*0.35; }
@@ -533,8 +537,13 @@ function drawShadow(t){
   cover.fill(0);
   let c0 = cols, c1 = 0, r0 = rows, r1 = 0;
   const ft = t * K.fogSpeed;
+  // once every shadow has fully merged into the bubble's, they are identical: work it out once
+  const merged = M.m > 0 && M.target && ease(M.m) > 0.999;
+  let doneOne = false;
   for (const b of btns){
+    if (merged && doneOne) break;
     const r = b.r; if (!r) continue;
+    doneOne = true;
     const lift = b.lift.p;
     // shadow slides opposite the tilt; downward travel is capped so it
     // doesn't sink far when the cursor is near the top of the page
@@ -589,6 +598,8 @@ function drawShadow(t){
 
 // ---- One loop for everything ----
 let last = performance.now();
+let lastActive = 0, halfTick = false;
+['pointermove','pointerdown','scroll','resize','keydown','wheel','touchmove'].forEach(ev => addEventListener(ev, () => lastActive = performance.now(), {passive: true}));
 function frame(now){
   const dt = Math.min((now - last) / 1000, 1/30); last = now;
   const t = now / 1000;
@@ -622,7 +633,10 @@ function frame(now){
   runTweens(now);
   for (let i = wake.length - 1; i >= 0; i--){ wake[i].s *= 0.94; if (wake[i].s < 0.02) wake.splice(i, 1); }
   mouse.vx *= 0.8; mouse.vy *= 0.8;
-  drawShadow(t);
+  // when nothing is happening (no cursor, scroll or animation for 1.5 s) the shadow redraws at half rate
+  const busy = tweens.length || wake.length || now - lastActive < 1500;
+  halfTick = !halfTick;
+  if (busy || halfTick) drawShadow(t);
   requestAnimationFrame(frame);
 }
 
