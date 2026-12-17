@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff}
 #fog{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.deco,.lbl,.tab,.rule,.yrs,.sign::after{transition:opacity .35s}
+.deco,.lbl,.tab,.rule,.yrs,.sign::after{transition:opacity calc(.35s * var(--tm,1))}
 .bubbling .deco:not(.topo),.bubbling .lbl,.bubbling .tab,.bubbling .rule,.bubbling .yrs,.bubbling .sign::after{opacity:0}
 .slot{display:block;position:relative;z-index:1}
 .deco{position:relative;z-index:-1}
@@ -75,7 +75,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   padding:36px 40px 32px;border-radius:32px;background:linear-gradient(#fff,#F1F4F7);box-shadow:0 0 0 2px #C8D0DD;
   color:var(--navy);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
   opacity:0;transform:translate(-50%,-50%) scale(.9);pointer-events:none;
-  transition:opacity .28s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+  transition:opacity calc(.28s * var(--tm,1)) ease,transform calc(.5s * var(--tm,1)) cubic-bezier(.34,1.56,.64,1)}
 .bubble.tint-green{background:linear-gradient(#F4FBF2,#E1F0DC);box-shadow:0 0 0 2px #BCDDB3}
 .bubble.tint-pink{background:linear-gradient(#FFF6F8,#F7E2E8);box-shadow:0 0 0 2px #E9C4CE}
 .bubble.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
@@ -449,8 +449,10 @@ const K = {
   cell: 6,         // shadow pixel size (px)
   fogEdge: 30,     // width of the soft shadow edge (px)
   fogSpeed: 0.35,  // how fast the fog edge drifts
+  speed: 2,        // transition speed: 1 = original, 2 = twice as fast
 };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.style.setProperty('--tm', 1 / K.speed); // CSS transitions follow K.speed too
 
 // ---- Buttons ----
 const btns = [...document.querySelectorAll('.slot')].map((slot, i) => ({
@@ -681,7 +683,7 @@ function bubbleTarget(el){
 function openBubble(id, picked){
   const el = document.getElementById(id); if (!el || M.open) return;
   el.hidden = false; M.open = el; document.body.classList.add('bubbling'); M.target = bubbleTarget(el);
-  const D = reduce ? 0 : 1;
+  const D = reduce ? 0 : 1 / K.speed;
   btns.forEach((b, i) => {
     b.picked = b === picked; b.pop = 0; b.el.style.pointerEvents = 'none';
     if (b.picked){ tween(b, 'pop', 1, 320 * D); tween(b, 'fade', 0, 220 * D, 160 * D); }
@@ -692,7 +694,7 @@ function openBubble(id, picked){
 }
 function closeBubble(){
   const el = M.open; if (!el) return;
-  const D = reduce ? 0 : 1;
+  const D = reduce ? 0 : 1 / K.speed;
   el.classList.remove('show');
   setTimeout(() => document.body.classList.remove('bubbling'), 380 * D);
   tween(M, 'm', 0, 640 * D, 120 * D);
@@ -724,7 +726,7 @@ btns.forEach(b => {
 // client windows: the open bubble fades out, its shadow reshapes, the client window fades in; back reverses
 function swapBubble(id){
   const from = M.open, to = document.getElementById(id); if (!from || !to || M.swapping) return;
-  const D = reduce ? 0 : 1; M.swapping = true;
+  const D = reduce ? 0 : 1 / K.speed; M.swapping = true;
   from.classList.remove('show'); to.hidden = false;
   const T = bubbleTarget(to);
   tween(M.target, 'w', T.w, 460 * D, 160 * D); tween(M.target, 'h', T.h, 460 * D, 160 * D);
