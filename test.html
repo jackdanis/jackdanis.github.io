@@ -76,6 +76,8 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   color:var(--navy);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
   opacity:0;transform:translate(-50%,-50%) scale(.9);pointer-events:none;
   transition:opacity .28s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.bubble.tint-green{background:linear-gradient(#F4FBF2,#E1F0DC);box-shadow:0 0 0 2px #BCDDB3}
+.bubble.tint-pink{background:linear-gradient(#FFF6F8,#F7E2E8);box-shadow:0 0 0 2px #E9C4CE}
 .bubble.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
 .bubble p,.bubble dt,.bubble .shot,.bubble .facts h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .bubble h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:400 34px/1.1 "Jack Danis Display",sans-serif}
@@ -240,16 +242,101 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
       <dl>
         <dt>Role</dt><dd>Account Manager</dd>
         <dt>When</dt><dd>Jun 2023 to Dec 2024</dd>
-        <dt>Clients</dt><dd>Greenscape, Kane County Materials, 2 Sisters Farm</dd>
+        <dt>Clients</dt><dd>Greenscape, Kane County Materials, 2 Sisters Farm, Aerocell</dd>
       </dl>
     </aside>
   </div>
   <div class="links">
-    <a class="gm" href="https://youtu.be/epfxQAtsuj4" target="_blank" rel="noopener">Greenscape reach</a>
-    <a class="gm" href="https://youtu.be/FP2x-jNhao4" target="_blank" rel="noopener">Greenscape remodels</a>
-    <a class="gm" href="https://youtu.be/eEcB1iitvyk" target="_blank" rel="noopener">Kane County brand</a>
-    <a class="gm" href="https://youtu.be/-usny1rMoCY" target="_blank" rel="noopener">Kane County sale</a>
-    <a class="gm" href="https://youtu.be/nBhcv13qwNM" target="_blank" rel="noopener">2 Sisters Farm</a>
+    <a class="gm" href="#bubble-greenscape" data-sub="bubble-greenscape"><img class="ic" src="images/logos/greenscape.png" alt="">Greenscape</a>
+    <a class="gm" href="#bubble-kanecounty" data-sub="bubble-kanecounty"><img class="ic" src="images/logos/kanecounty.png" alt="">Kane County Materials</a>
+    <a class="gm" href="#bubble-twosisters" data-sub="bubble-twosisters"><img class="ic" src="images/logos/twosisters.png" alt="">2 Sisters Farm</a>
+    <a class="gm" href="#bubble-aerocell" data-sub="bubble-aerocell">Aerocell</a>
+  </div>
+</section>
+<section class="bubble sub tint-green" id="bubble-greenscape" data-parent="bubble-volley" role="dialog" aria-modal="true" aria-labelledby="bgreenscape-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Volley Solutions"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bgreenscape-title"><img src="images/logos/greenscape.png" alt="">Greenscape</h2>
+  <p class="place">Client project, Volley Solutions</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Project description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Client</dt><dd>Greenscape</dd>
+        <dt>Through</dt><dd>Volley Solutions</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://youtu.be/epfxQAtsuj4" target="_blank" rel="noopener">Reach video</a>
+    <a class="gm" href="https://youtu.be/FP2x-jNhao4" target="_blank" rel="noopener">Remodels video</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-kanecounty" data-parent="bubble-volley" role="dialog" aria-modal="true" aria-labelledby="bkanecounty-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Volley Solutions"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bkanecounty-title"><img src="images/logos/kanecounty.png" alt="">Kane County Materials</h2>
+  <p class="place">Client project, Volley Solutions</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Project description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Client</dt><dd>Kane County Materials</dd>
+        <dt>Through</dt><dd>Volley Solutions</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://youtu.be/eEcB1iitvyk" target="_blank" rel="noopener">Brand video</a>
+    <a class="gm" href="https://youtu.be/-usny1rMoCY" target="_blank" rel="noopener">Sale video</a>
+  </div>
+</section>
+<section class="bubble sub tint-pink" id="bubble-twosisters" data-parent="bubble-volley" role="dialog" aria-modal="true" aria-labelledby="btwosisters-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Volley Solutions"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="btwosisters-title"><img src="images/logos/twosisters.png" alt="">2 Sisters Farm</h2>
+  <p class="place">Client project, Volley Solutions</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Project description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Client</dt><dd>2 Sisters Farm</dd>
+        <dt>Through</dt><dd>Volley Solutions</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://youtu.be/nBhcv13qwNM" target="_blank" rel="noopener">Video</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-aerocell" data-parent="bubble-volley" role="dialog" aria-modal="true" aria-labelledby="baerocell-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Volley Solutions"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="baerocell-title">Aerocell</h2>
+  <p class="place">Client project, Volley Solutions</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Logo and project details to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Client</dt><dd>Aerocell</dd>
+        <dt>Through</dt><dd>Volley Solutions</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <span class="gm off">Link to add</span>
   </div>
 </section>
 <!-- Collection template: fill in description, images, facts and links -->
@@ -589,9 +676,20 @@ btns.forEach(b => {
   const id = b.el.dataset.bubble; if (!id) return;
   b.el.addEventListener('click', e => { e.preventDefault(); openBubble(id, b); });
 });
-document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('click', closeBubble));
-addEventListener('keydown', e => { if (e.key === 'Escape') closeBubble(); });
-addEventListener('pointerdown', e => { if (M.open && M.open.classList.contains('show') && !M.open.contains(e.target)) closeBubble(); });
+// client windows: the open bubble fades out, its shadow reshapes, the client window fades in; back reverses
+function swapBubble(id){
+  const from = M.open, to = document.getElementById(id); if (!from || !to || M.swapping) return;
+  const D = reduce ? 0 : 1; M.swapping = true;
+  from.classList.remove('show'); to.hidden = false;
+  const T = bubbleTarget(to);
+  tween(M.target, 'w', T.w, 460 * D, 160 * D); tween(M.target, 'h', T.h, 460 * D, 160 * D);
+  setTimeout(() => { from.hidden = true; M.open = to; to.classList.add('show'); to.querySelector('.x').focus(); M.swapping = false; }, 520 * D);
+}
+function dismiss(){ if (!M.open || M.swapping) return; const up = M.open.dataset.parent; up ? swapBubble(up) : closeBubble(); }
+document.querySelectorAll('.bubble [data-sub]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); swapBubble(a.dataset.sub); }));
+document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('click', dismiss));
+addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
+addEventListener('pointerdown', e => { if (M.open && M.open.classList.contains('show') && !M.open.contains(e.target)) dismiss(); });
 addEventListener('resize', () => { if (M.open) M.target = bubbleTarget(M.open); });
 
 resize();
