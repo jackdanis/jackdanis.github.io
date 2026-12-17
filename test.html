@@ -11,10 +11,36 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff}
 #fog{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;min-height:calc(100vh - 65px);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:56px 64px;padding:64px;perspective:700px}
-/* roles and collections share one flow for now; layout comes later */
-.roles,.collections{display:contents}
-.collections .gm{height:48px;padding:0 26px;font-size:17px}
+.deco,.lbl,.tab,.rule,.yrs,.sign::after{transition:opacity .35s}
+.bubbling .deco:not(.topo),.bubbling .lbl,.bubbling .tab,.bubbling .rule,.bubbling .yrs,.bubbling .sign::after{opacity:0}
+.slot{display:block;position:relative;z-index:1}
+.deco{position:relative;z-index:-1}
+.lbl{font:600 11px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6B1F2A;margin:0}
+.gm.bar{justify-content:flex-start;width:100%;height:54px;padding:0 22px;border-radius:14px;font-size:18px}
+.gm.bar::after{border-radius:10px;left:3%;right:3%}
+
+html{background:#fff}body{background:transparent}
+main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-content:center;padding:48px 40px}
+.panel{position:relative;width:min(1180px,100%);border-radius:30px;padding:0 34px 34px}
+.panel>.deco.bg{position:absolute;inset:0;border-radius:30px;background:#F6F0DF;box-shadow:0 0 0 1px #E1D6B6}
+.tab{display:flex;align-items:center;justify-content:flex-end;height:58px;margin:0 -34px 18px;padding:0 34px}
+.tab .ct{font:400 15px/1 "Jack Danis Display",sans-serif;color:#D9CCA4}
+.tab .nmz{font:500 13px/1 system-ui,sans-serif;letter-spacing:.06em;color:#0B0E15;text-transform:lowercase}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}
+.win{position:relative;padding:4px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;perspective:900px}
+
+.gm.glass{flex-direction:column;gap:12px;width:100%;height:150px;border-radius:22px;font-size:20px;white-space:normal;text-align:center;line-height:1.15}
+.gm.glass .ic{width:44px;height:44px;margin:0}
+.gm.glass::after{border-radius:18px;left:6%;right:6%}
+.win .slot:nth-of-type(-n+3){grid-column:span 2}.win .slot:nth-of-type(n+2):nth-of-type(-n+3) .gm.glass{flex-direction:row;height:96px;font-size:24px;gap:16px}.win .slot:nth-of-type(n+2):nth-of-type(-n+3) .ic{width:44px;height:44px}.win .slot:first-of-type .gm.glass{flex-direction:row;height:128px;font-size:32px;gap:20px}.win .slot:first-of-type .ic{width:64px;height:64px}
+.side{padding-top:4px}.side .lbl{margin-bottom:14px}.side .rule{border-top:3px double #1B2A4A;margin-bottom:18px}
+.list{display:flex;flex-direction:column;gap:14px;perspective:900px}
+.list .gm.bar{--top:#FFFDF6;--bot:#F1E9D2;--ring:#E1D6B6;height:58px}
+.no{font:400 14px/1 "Jack Danis Display",sans-serif;color:#B9A878;margin-right:16px;letter-spacing:.04em}
+.anchor{position:absolute;right:-22px;bottom:-26px;width:64px;height:64px;z-index:1}
+@media(max-width:800px){main{padding:18px 12px;align-items:flex-start}.panel{padding:0 14px 18px;border-radius:24px}.tab{margin:0 -14px 16px;padding:0 16px;height:48px}
+.grid{grid-template-columns:minmax(0,1fr);gap:26px}.win{padding:0;gap:12px}.gm.glass{height:112px;font-size:16px;gap:8px}.gm.glass .ic{width:34px;height:34px}
+.win .slot:first-of-type .gm.glass{height:96px;font-size:24px;gap:14px}.win .slot:nth-of-type(n+2):nth-of-type(-n+3) .gm.glass{height:76px;font-size:19px;gap:12px}.win .slot:nth-of-type(n+2):nth-of-type(-n+3) .ic{width:34px;height:34px}.win .slot:first-of-type .ic{width:44px;height:44px}.list{gap:10px}.list .gm.bar{height:50px;font-size:16px}.anchor{right:8px;bottom:-22px;width:48px;height:48px}}
 .slot{display:block}
 /* Glossy menu pill, Large (Design Book spec) */
 .gm{--top:#fff;--bot:#E9EDF1;--ring:#C8D0DD;--shine:.95;--lx:50%;--ly:30%;--sx:0px;--sy:0px;--edge:0;
@@ -96,20 +122,7 @@ main{position:relative;z-index:1;min-height:calc(100vh - 65px);display:flex;flex
 </header>
 <canvas id="fog" aria-hidden="true"></canvas>
 <main>
-<div class="roles">
-  <span class="slot"><a class="gm" href="#bubble-quad" data-bubble="bubble-quad"><img class="ic" src="images/logos/quad.png" alt="">Quad</a></span>
-  <span class="slot"><a class="gm" href="#bubble-vivrato" data-bubble="bubble-vivrato"><img class="ic" src="images/logos/vivrato.png" alt="">Vivrato</a></span>
-  <span class="slot"><a class="gm" href="#bubble-resurgens" data-bubble="bubble-resurgens"><img class="ic" src="images/logos/resurgens.png" alt="">Resurgens Gaming</a></span>
-  <span class="slot"><a class="gm" href="#bubble-lasalle" data-bubble="bubble-lasalle"><img class="ic" src="images/logos/lasalle.png" alt="">LaSalle Network</a></span>
-  <span class="slot"><a class="gm" href="#bubble-volley" data-bubble="bubble-volley"><img class="ic" src="images/logos/volley.png" alt="">Volley Solutions</a></span>
-</div>
-<div class="collections">
-  <span class="slot"><a class="gm" href="#bubble-precollege" data-bubble="bubble-precollege">Pre-College Projects</a></span>
-  <span class="slot"><a class="gm" href="#bubble-college" data-bubble="bubble-college">College Projects</a></span>
-  <span class="slot"><a class="gm" href="#bubble-personal" data-bubble="bubble-personal">Personal Projects</a></span>
-  <span class="slot"><a class="gm" href="#bubble-webski" data-bubble="bubble-webski">Web Ski</a></span>
-  <span class="slot"><a class="gm" href="#bubble-freelance" data-bubble="bubble-freelance">Freelance Work</a></span>
-</div>
+<div class="panel" data-shadow-clip><div class="deco bg"></div><div class="tab"><span class="nmz">past work</span></div><div class="grid"><div class="win"><span class="slot" style=""><a class="gm glass" href="#bubble-quad" data-bubble="bubble-quad"><img class="ic" src="images/logos/quad.png" alt=""><span class="nm">Quad</span></a></span><span class="slot" style=""><a class="gm glass" href="#bubble-lasalle" data-bubble="bubble-lasalle"><img class="ic" src="images/logos/lasalle.png" alt=""><span class="nm">LaSalle Network</span></a></span><span class="slot" style=""><a class="gm glass" href="#bubble-volley" data-bubble="bubble-volley"><img class="ic" src="images/logos/volley.png" alt=""><span class="nm">Volley Solutions</span></a></span><span class="slot" style=""><a class="gm glass" href="#bubble-vivrato" data-bubble="bubble-vivrato"><img class="ic" src="images/logos/vivrato.png" alt=""><span class="nm">Vivrato</span></a></span><span class="slot" style=""><a class="gm glass" href="#bubble-resurgens" data-bubble="bubble-resurgens"><img class="ic" src="images/logos/resurgens.png" alt=""><span class="nm">Resurgens Gaming</span></a></span></div><div class="side"><div class="rule"></div><p class="lbl">Collections</p><div class="list"><span class="slot" style=""><a class="gm bar" href="#bubble-precollege" data-bubble="bubble-precollege"><span class="no">01</span><span class="nm">Pre-College Projects</span></a></span><span class="slot" style=""><a class="gm bar" href="#bubble-college" data-bubble="bubble-college"><span class="no">02</span><span class="nm">College Projects</span></a></span><span class="slot" style=""><a class="gm bar" href="#bubble-personal" data-bubble="bubble-personal"><span class="no">03</span><span class="nm">Personal Projects</span></a></span><span class="slot" style=""><a class="gm bar" href="#bubble-webski" data-bubble="bubble-webski"><span class="no">04</span><span class="nm">Web Ski</span></a></span><span class="slot" style=""><a class="gm bar" href="#bubble-freelance" data-bubble="bubble-freelance"><span class="no">05</span><span class="nm">Freelance Work</span></a></span></div></div></div></div>
 </main>
 <!-- Work bubbles. Copy is from the current job pages; images are placeholders. -->
 <section class="bubble" id="bubble-quad" role="dialog" aria-modal="true" aria-labelledby="bq-title" hidden>
@@ -356,7 +369,7 @@ btns.forEach(b => {
   b.el.addEventListener('pointerenter', () => b.hover = true);
   b.el.addEventListener('pointerleave', () => b.hover = false);
 });
-function measure(){ btns.forEach(b => b.r = b.slot.getBoundingClientRect()); }
+function measure(){ btns.forEach(b => { b.r = b.el.getBoundingClientRect(); b.rad = parseFloat(getComputedStyle(b.el).borderTopLeftRadius) || 0; }); }
 
 // ---- Mouse + wake trail ----
 const mouse = {x: innerWidth/2, y: innerHeight/2, vx:0, vy:0, in:false};
@@ -433,7 +446,7 @@ function drawShadow(t){
     const cx = r.left + r.width/2 - b.ry.p * 1.4;
     const cy = r.top + r.height/2 + 12 + lift * 10 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
     let w = r.width * (1.02 + lift * 0.04), h = r.height * 1.04; // taller upward: top edge peeks above the button, bottom drip unchanged
-    let scx = cx, scy = cy, rad = h / 2;
+    let scx = cx, scy = cy, rad = Math.min(h / 2, b.rad || h / 2);
     // coalesce: every pill's shadow slides and grows into the bubble's shadow
     if (M.m > 0 && M.target){
       const e = ease(M.m), T = M.target;
@@ -461,12 +474,21 @@ function drawShadow(t){
       if (c > cover[k]) cover[k] = c;
     }
   }
+  // shadows stop at the edge of the box (data-shadow-clip); the clip opens up while a bubble is shown
+  const clipEl = document.querySelector('[data-shadow-clip]');
+  ctx.save();
+  if (clipEl){
+    const q = clipEl.getBoundingClientRect(), e = ease(M.m), g = 400 * e;
+    const rr = parseFloat(getComputedStyle(clipEl).borderTopLeftRadius) || 0;
+    ctx.beginPath(); ctx.roundRect(q.left - g, q.top - g, q.width + 2*g, q.height + 2*g, rr * (1 - e)); ctx.clip();
+  }
   ctx.fillStyle = 'rgba(27,42,74,0.22)';
   for (let j = r0; j <= r1; j++) for (let i = c0; i <= c1; i++){
     const c = cover[j * cols + i]; if (c < 0.06) continue;
     const s = C * c; // squares shrink toward the edge
     ctx.fillRect(i*C + (C - s)/2, j*C + (C - s)/2, s, s);
   }
+  ctx.restore();
 }
 
 // ---- One loop for everything ----
@@ -532,7 +554,7 @@ function bubbleTarget(el){
 }
 function openBubble(id, picked){
   const el = document.getElementById(id); if (!el || M.open) return;
-  el.hidden = false; M.open = el; M.target = bubbleTarget(el);
+  el.hidden = false; M.open = el; document.body.classList.add('bubbling'); M.target = bubbleTarget(el);
   const D = reduce ? 0 : 1;
   btns.forEach((b, i) => {
     b.picked = b === picked; b.pop = 0; b.el.style.pointerEvents = 'none';
@@ -546,6 +568,7 @@ function closeBubble(){
   const el = M.open; if (!el) return;
   const D = reduce ? 0 : 1;
   el.classList.remove('show');
+  setTimeout(() => document.body.classList.remove('bubbling'), 380 * D);
   tween(M, 'm', 0, 640 * D, 120 * D);
   btns.forEach((b, i) => { tween(b, 'fade', 1, 280 * D, (420 + 50 * i) * D); });
   setTimeout(() => {
