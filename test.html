@@ -1013,7 +1013,21 @@ function swapBubble(id){
   tween(M.target, 'w', T.w, 460 * D, 160 * D); tween(M.target, 'h', T.h, 460 * D, 160 * D);
   setTimeout(() => { from.hidden = true; M.open = to; to.classList.add('show'); to.querySelector('.x').focus(); M.swapping = false; }, 520 * D);
 }
-function dismiss(){ if (!M.open || M.swapping) return; const up = M.open.dataset.parent; up ? swapBubble(up) : closeBubble(); }
+// sound when a window closes or goes back a level (close button, back button, Esc, click outside)
+const closeSnd = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, buf = null, raw = null;
+  fetch('sounds/window-close.wav').then(r => r.arrayBuffer()).then(a => raw = a).catch(() => {});
+  return () => {
+    try {
+      if (!AC || !raw) return;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume();
+      const go = () => { const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(); };
+      if (buf) go(); else ctx.decodeAudioData(raw.slice(0), d => { buf = d; go(); });
+    } catch (e) {}
+  };
+})();
+function dismiss(){ if (!M.open || M.swapping) return; closeSnd(); const up = M.open.dataset.parent; up ? swapBubble(up) : closeBubble(); }
 document.querySelectorAll('.bubble [data-sub]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); swapBubble(a.dataset.sub); }));
 document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('click', dismiss));
 // video slots: thumbnail until clicked, then the player loads in place; reset when the window closes
