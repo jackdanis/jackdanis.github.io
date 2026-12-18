@@ -11,7 +11,7 @@
 :root{--navy:#1B2A4A;--navy-deep:#0E172B;--cyan:#15B6C7}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff}
-#fog{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#fog{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
 .deco,.lbl,.tab,.rule,.yrs,.sign::after{transition:opacity calc(.35s * var(--tm,1))}
 .bubbling .deco:not(.topo),.bubbling .lbl,.bubbling .tab,.bubbling .rule,.bubbling .yrs,.bubbling .sign::after{opacity:0}
 .slot{display:block;position:relative;z-index:1}
@@ -648,7 +648,7 @@ btns.forEach(b => {
   b.el.addEventListener('pointerenter', () => b.hover = true);
   b.el.addEventListener('pointerleave', () => b.hover = false);
 });
-function measure(){ btns.forEach(b => { b.r = b.el.getBoundingClientRect(); b.rad = parseFloat(getComputedStyle(b.el).borderTopLeftRadius) || 0; }); }
+function measure(){ const X = scrollX, Y = scrollY; btns.forEach(b => { const q = b.el.getBoundingClientRect(); b.r = {left: q.left + X, top: q.top + Y, width: q.width, height: q.height}; b.rad = parseFloat(getComputedStyle(b.el).borderTopLeftRadius) || 0; }); }
 
 // ---- Mouse + wake trail ----
 const mouse = {x: innerWidth/2, y: innerHeight/2, vx:0, vy:0, in:false};
@@ -656,18 +656,10 @@ const wake = []; // {x,y,s} fading pushes in the fog
 addEventListener('pointermove', e => {
   mouse.vx = e.clientX - mouse.x; mouse.vy = e.clientY - mouse.y;
   mouse.x = e.clientX; mouse.y = e.clientY; mouse.in = true;
-  const sp = Math.hypot(mouse.vx, mouse.vy);
-  if (sp > 2 && overShadow(mouse.x, mouse.y)) { wake.push({x: mouse.x, y: mouse.y, s: Math.min(sp, 40) / 40}); if (wake.length > 40) wake.shift(); }
   // fast flicks kick the springs so the pills wobble
   if (!reduce) btns.forEach(b => { b.ry.v += mouse.vx * 0.25; b.rx.v -= mouse.vy * 0.25; });
 });
 document.addEventListener('pointerleave', () => mouse.in = false);
-
-// is the cursor over a shadow square right now?
-function overShadow(x, y){
-  const i = Math.floor(x / K.cell), j = Math.floor(y / K.cell);
-  return i >= 0 && j >= 0 && i < cols && j < rows && (gl ? coverAt(i, j) : cover[j * cols + i]) > 0.06;
-}
 
 function spring(s, target, dt){
   s.v += (K.stiffness * (target - s.p) - K.damping * s.v) * dt;
@@ -736,7 +728,7 @@ void main(){
   float a = clamp((h - l.x)*dpr + .5, 0., 1.) * clamp((h - l.y)*dpr + .5, 0., 1.);
   if (uB.w >= 0.) a *= clamp(.5 - rr(px, uClip.xy + uClip.zw*.5, uClip.zw, uB.w)*dpr, 0., 1.);
   if (a <= 0.) discard;
-  gl_FragColor = vec4(vec3(27., 42., 74.) / 255. * .22 * a, .22 * a);
+  gl_FragColor = vec4(vec3(27., 42., 74.) / 255. * .30 * a, .30 * a);
 }`;
 function initGL(){
   if (/[?&]cpu\b/.test(location.search)) return null;
@@ -768,9 +760,9 @@ let lastS = [], lastFt = 0;
 // shadows stop at the edge of the box (data-shadow-clip); the clip opens up while a bubble is shown
 function shadowClip(){
   const el = document.querySelector('[data-shadow-clip]'); if (!el) return null;
-  const q = el.getBoundingClientRect(), e = ease(M.m), g = 400 * e;
+  const q = el.getBoundingClientRect(), e = ease(M.m), g = 400 * e, X = scrollX, Y = scrollY;
   const r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-  return {x: q.left - g, y: q.top - g, w: q.width + 2*g, h: q.height + 2*g, r: r * (1 - e)};
+  return {x: q.left + X - g, y: q.top + Y - g, w: q.width + 2*g, h: q.height + 2*g, r: r * (1 - e)};
 }
 function drawGL(S, c0, c1, r0, r1, ft){
   const g = gl, U = G.U, C = K.cell;
@@ -791,29 +783,25 @@ function drawGL(S, c0, c1, r0, r1, ft){
   g.uniform4fv(U.uS, G.s); g.uniform4fv(U.uR, G.r); g.uniform4fv(U.uW, G.w); g.uniform4fv(U.uWs, G.ws);
   g.drawArrays(g.TRIANGLES, 0, 3);
 }
-// GPU path keeps no per-square table, so the cursor test works out just the square under it
-function coverAt(i, j){
-  const C = K.cell, F = K.fogEdge, x = (i + .5) * C, y = (j + .5) * C;
-  let d = Infinity; for (const sh of lastS) d = Math.min(d, rrDist(x, y, sh.x, sh.y, sh.w, sh.h, sh.rad));
-  if (d > F + 40) return 0;
-  const edge = Math.max(0, 1 - Math.abs(d - F*0.3) / F);
-  if (edge > 0) d += (fbm(x * 0.035 + lastFt, y * 0.035 - lastFt * 0.7) - 0.5) * 26 * edge;
-  return Math.max(0, Math.min(1, 1 - (d + F * 0.25) / F));
-}
 let dpr = 1, cols = 0, rows = 0, cover = new Float32Array(0);
 // page size from the layout viewport: Safari shrinks innerWidth/innerHeight during a pinch zoom, which left old squares uncleared
 let VW = 0, VH = 0;
+// the shadow canvas is part of the page (not pinned to the screen), so it scrolls with the buttons natively
+let PW = 0, PH = 0;
 function resize(){
-  dpr = Math.min(devicePixelRatio || 1, 2);
   VW = document.documentElement.clientWidth; VH = document.documentElement.clientHeight;
-  cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr);
-  cols = Math.ceil(VW / K.cell); rows = Math.ceil(VH / K.cell);
+  cv.style.height = '0px';
+  PW = VW; PH = Math.max(VH, document.documentElement.scrollHeight);
+  // keep very tall pages within what phones allow for one canvas
+  dpr = Math.min(devicePixelRatio || 1, 2, 8192 / PH, Math.sqrt(16e6 / (PW * PH)));
+  cv.style.width = PW + 'px'; cv.style.height = PH + 'px';
+  cv.width = Math.round(PW * dpr); cv.height = Math.round(PH * dpr);
+  cols = Math.ceil(PW / K.cell); rows = Math.ceil(PH / K.cell);
   cover = new Float32Array(cols * rows);
   measure();
 }
 addEventListener('resize', resize);
-if (window.visualViewport) visualViewport.addEventListener('resize', measure);
-addEventListener('scroll', measure, {passive: true});
+if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(document.querySelector('main'));
 
 // distance from a point to a rounded rectangle (a pill is r = h/2)
 function rrDist(px, py, cx, cy, w, h, r){
@@ -856,8 +844,8 @@ function drawShadow(t){
     let scx = cx, scy = cy, rad = Math.min(h / 2, b.rad || h / 2);
     // coalesce: every pill's shadow slides and grows into the bubble's shadow
     if (M.m > 0 && M.target){
-      const e = ease(M.m), T = M.target;
-      scx += (T.cx - scx) * e; scy += (T.cy - scy) * e;
+      const e = ease(M.m), T = M.target, tcy = T.cy + scrollY;
+      scx += (T.cx + scrollX - scx) * e; scy += (tcy - scy) * e;
       w += (T.w - w) * e; h += (T.h - h) * e; rad += (T.r - rad) * e;
     }
     const sh = {x: scx, y: scy, w, h, rad,
@@ -899,7 +887,7 @@ function drawShadow(t){
   const cl = shadowClip();
   ctx.save();
   if (cl){ ctx.beginPath(); ctx.roundRect(cl.x, cl.y, cl.w, cl.h, cl.r); ctx.clip(); }
-  ctx.fillStyle = 'rgba(27,42,74,0.22)';
+  ctx.fillStyle = 'rgba(27,42,74,0.30)';
   for (let j = r0; j <= r1; j++) for (let i = c0; i <= c1; i++){
     const c = cover[j * cols + i]; if (c < 0.06) continue;
     const s = C * c; // squares shrink toward the edge
@@ -920,7 +908,7 @@ function frame(now){
     const bx = r.left + r.width/2, by = r.top + r.height/2;
     let tx = 0, ty = 0;
     if (mouse.in){
-      const dx = mouse.x - bx, dy = mouse.y - by;
+      const dx = mouse.x + scrollX - bx, dy = mouse.y + scrollY - by;
       const fall = 1 / (1 + Math.hypot(dx, dy) / 400); // nearer cursor = stronger
       tx = Math.max(-1, Math.min(1, dx / 300)) * K.tilt * fall;
       ty = Math.max(-1, Math.min(1, dy / 300)) * K.tilt * fall;
