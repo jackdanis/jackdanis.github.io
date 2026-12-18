@@ -4,7 +4,7 @@
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC || !matchMedia('(hover: hover)').matches) return;
   const NOTES = [-5, -3, 0, 2, 4, 7];   // semitones from the original pitch
-  const VOL = 0.6;
+  const VOL = 0.48;
   let ctx = null, buf = null, last = -1;
   fetch('sounds/tab-flap.wav').then(r => r.arrayBuffer()).then(a => {
     ctx = new AC();
