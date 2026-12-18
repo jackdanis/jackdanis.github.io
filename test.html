@@ -991,7 +991,7 @@ const clickSnd = (() => {
   let ctx = null, buf = null;
   fetch('sounds/job-click.wav').then(r => r.arrayBuffer()).then(a => { ctx = new AC({ latencyHint: 'interactive' }); ctx.decodeAudioData(a, d => buf = d); }).catch(() => {});
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { if (ctx && ctx.state === 'suspended') ctx.resume(); }, { capture: true }));
-  return () => { if (!buf) return; const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(); };
+  return () => { if (!buf) return; const src = ctx.createBufferSource(); src.buffer = buf; const g = ctx.createGain(); g.gain.value = 0.8; src.connect(g).connect(ctx.destination); src.start(); };
 })();
 btns.forEach(b => {
   const id = b.el.dataset.bubble; if (!id) return;
@@ -1016,7 +1016,7 @@ const closeSnd = (() => {
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { if (ctx && ctx.state === 'suspended') ctx.resume(); }, { capture: true }));
   return () => {
     const now = performance.now(); if (!buf || now - last < 250) return; last = now;
-    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start();
+    const src = ctx.createBufferSource(); src.buffer = buf; const g = ctx.createGain(); g.gain.value = 0.8; src.connect(g).connect(ctx.destination); src.start();
   };
 })();
 document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('pointerdown', () => { if (M.open && !M.swapping) closeSnd(); }));
