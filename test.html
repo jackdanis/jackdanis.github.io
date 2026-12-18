@@ -1014,19 +1014,18 @@ function swapBubble(id){
   setTimeout(() => { from.hidden = true; M.open = to; to.classList.add('show'); to.querySelector('.x').focus(); M.swapping = false; }, 520 * D);
 }
 // sound when a window closes or goes back a level (close button, back button, Esc, click outside)
+// decoded up front and played on press (not release) so it lands with the click
 const closeSnd = (() => {
-  const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, buf = null, raw = null;
-  fetch('sounds/window-close.wav').then(r => r.arrayBuffer()).then(a => raw = a).catch(() => {});
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return () => {};
+  let ctx = null, buf = null, last = 0;
+  fetch('sounds/window-close.wav').then(r => r.arrayBuffer()).then(a => { ctx = new AC({ latencyHint: 'interactive' }); ctx.decodeAudioData(a, d => buf = d); }).catch(() => {});
+  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { if (ctx && ctx.state === 'suspended') ctx.resume(); }, { capture: true }));
   return () => {
-    try {
-      if (!AC || !raw) return;
-      if (!ctx) ctx = new AC();
-      if (ctx.state === 'suspended') ctx.resume();
-      const go = () => { const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(); };
-      if (buf) go(); else ctx.decodeAudioData(raw.slice(0), d => { buf = d; go(); });
-    } catch (e) {}
+    const now = performance.now(); if (!buf || now - last < 250) return; last = now;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start();
   };
 })();
+document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('pointerdown', () => { if (M.open && !M.swapping) closeSnd(); }));
 function dismiss(){ if (!M.open || M.swapping) return; closeSnd(); const up = M.open.dataset.parent; up ? swapBubble(up) : closeBubble(); }
 document.querySelectorAll('.bubble [data-sub]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); swapBubble(a.dataset.sub); }));
 document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('click', dismiss));
