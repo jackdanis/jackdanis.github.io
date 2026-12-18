@@ -269,7 +269,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <p class="place">Client project, Volley Solutions</p>
   <div class="cols">
     <div class="copy">
-      <p>Project description to add.</p>
+      <p class="todo">Project description to add.</p>
       <div class="shots"><div class="shot pic"><img src="images/test/greenscape-1.jpg" alt="Turf layer diagram"></div><button class="shot vid" type="button" data-yt="epfxQAtsuj4" aria-label="Play Reach video"><img src="https://i.ytimg.com/vi/epfxQAtsuj4/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6v8.8L12.6 8z" fill="currentColor"/></svg></span></button><button class="shot vid" type="button" data-yt="FP2x-jNhao4" aria-label="Play Remodels video"><img src="https://i.ytimg.com/vi/FP2x-jNhao4/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6v8.8L12.6 8z" fill="currentColor"/></svg></span></button></div>
     </div>
     <aside class="facts">
@@ -287,7 +287,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <p class="place">Client project, Volley Solutions</p>
   <div class="cols">
     <div class="copy">
-      <p>Project description to add.</p>
+      <p class="todo">Project description to add.</p>
       <div class="shots"><button class="shot vid" type="button" data-yt="eEcB1iitvyk" aria-label="Play Brand video"><img src="https://i.ytimg.com/vi/eEcB1iitvyk/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6v8.8L12.6 8z" fill="currentColor"/></svg></span></button><button class="shot vid" type="button" data-yt="-usny1rMoCY" aria-label="Play Sale video"><img src="https://i.ytimg.com/vi/-usny1rMoCY/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6v8.8L12.6 8z" fill="currentColor"/></svg></span></button><div class="shot">Image</div></div>
     </div>
     <aside class="facts">
@@ -305,7 +305,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <p class="place">Client project, Volley Solutions</p>
   <div class="cols">
     <div class="copy">
-      <p>Project description to add.</p>
+      <p class="todo">Project description to add.</p>
       <div class="shots"><button class="shot vid" type="button" data-yt="nBhcv13qwNM" aria-label="Play video"><img src="https://i.ytimg.com/vi/nBhcv13qwNM/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6v8.8L12.6 8z" fill="currentColor"/></svg></span></button><div class="shot pic"><img src="images/test/twosisters-1.jpg" alt="Two Sisters Farms website: It started with bees"></div><div class="shot">Image</div></div>
     </div>
     <aside class="facts">
@@ -323,7 +323,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <p class="place">Client project, Volley Solutions</p>
   <div class="cols">
     <div class="copy">
-      <p>Project details to add.</p>
+      <p class="todo">Project details to add.</p>
       <div class="shots"><div class="shot pic"><img src="images/test/aerocell-logo.png" alt="Aerocell logo" style="padding:12%;box-sizing:border-box"></div><div class="shot">Image</div><div class="shot">Image</div></div>
     </div>
     <aside class="facts">
@@ -343,7 +343,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <h2 id="bother-title">Other Work</h2>
   <div class="cols">
     <div class="copy">
-      <p>Description to add.</p>
+      <p class="todo">Description to add.</p>
       <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
     </div>
     <aside class="facts">
@@ -613,6 +613,16 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   </div>
 </section>
 <!-- Collection template: fill in description, images, facts and links -->
+<script>
+/* Live page (portfolio.html, <html data-live>): hide anything still marked "to add" */
+if ('live' in document.documentElement.dataset) {
+  document.querySelectorAll('.bubble p.todo, .bubble .gm.off').forEach(e => e.remove());
+  document.querySelectorAll('.bubble dd .todo').forEach(e => { const dd = e.closest('dd'), dt = dd.previousElementSibling; dd.remove(); if (dt && dt.tagName === 'DT') dt.remove(); });
+  document.querySelectorAll('.bubble .shot').forEach(e => { if (!e.children.length) e.remove(); });
+  document.querySelectorAll('.bubble .shots, .bubble .links').forEach(e => { if (!e.children.length) e.remove(); });
+  document.querySelectorAll('.bubble aside.facts').forEach(a => { if (!a.querySelector('dd, li')) a.remove(); });
+}
+</script>
 <script>
 // ---- Tuning knobs ----
 const K = {
