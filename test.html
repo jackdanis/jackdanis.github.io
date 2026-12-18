@@ -87,7 +87,8 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 .bubble .place{margin:0 0 22px;color:#5A6478;font-size:14px}
 .bubble .cols{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px}
 .bubble .copy p{margin:0 0 14px}
-.bubble .shot.photo{overflow:hidden;background:#E9EDF1}.bubble .shot.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bubble .shot.photo{overflow:hidden;background:#E9EDF1}
+.bubble .shot.photo,.bubble .shot.pic{position:relative}.bubble .shot.photo>img,.bubble .shot.pic>img{position:absolute;inset:0}.bubble .shot.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .bubble .shot.pic{background:#fff;box-shadow:inset 0 0 0 1px #E3E8EE;overflow:hidden}.bubble .shot.pic img{width:100%;height:100%;object-fit:contain;display:block}
 .bubble .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
 .bubble .shot{min-width:0;aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,#E9EDF1 0 8px,#F4F6F8 8px 16px);
@@ -244,7 +245,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="cols">
     <div class="copy">
       <p>Created graphics, video and imagery for clients across a wide range of industries, built platforms and automations for data-driven marketing, set up Google Analytics, kept client sites current, and went on site to gather content and refine each brand.</p>
-      <div class="shots"><div class="shot pic"><img src="images/test/volley-logo.png" alt="Volley Solutions logo" style="padding:8%;box-sizing:border-box"></div><div class="shot photo"><img src="images/test/volley-2sisters.jpg" alt="Two Sisters Farms sign beside a basket of corn"></div><div class="shot photo"><img src="images/test/volley-greenscape.jpg" alt="Greenscape logo" style="object-fit:contain;background:#CDEBD3"></div></div>
+      <div class="shots"><div class="shot pic"><img src="images/test/volley-logo.png" alt="Volley Solutions logo" style="padding:8%;box-sizing:border-box"></div><div class="shot photo"><img src="images/test/volley-2sisters.jpg" alt="Two Sisters Farms sign beside a basket of corn"></div><div class="shot photo"><img src="images/test/volley-greenscape.jpg" alt="Greenscape logo" style="object-fit:contain;background:linear-gradient(90deg,#63C288,#C8E9D6)"></div><div class="shot photo"><img src="images/test/volley-aerocell.png" alt="Aerocell logo" style="object-fit:contain;background:#00ACDA"></div></div>
     </div>
     <aside class="facts">
       <h3>Key facts</h3>
