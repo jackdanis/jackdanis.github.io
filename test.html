@@ -71,7 +71,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 .gm:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cyan),0 0 0 5px var(--navy),0 0 18px rgba(21,182,199,.45)}
 .gm:active{background:linear-gradient(var(--bot),var(--top));--shine:.35}
 /* ---- Work bubble (opens from a pill) ---- */
-.bubble{position:fixed;left:50%;top:calc(50% + 28px);z-index:2;width:min(780px,90vw);max-height:calc(100vh - 120px);overflow:auto;
+.bubble{position:fixed;left:50%;top:calc(50% + 28px);z-index:2;width:min(780px,90vw);max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow:auto;
   padding:36px 40px 32px;border-radius:32px;background:linear-gradient(#fff,#F1F4F7);box-shadow:0 0 0 2px #C8D0DD;
   color:var(--navy);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
   opacity:0;transform:translate(-50%,-50%) scale(.9);pointer-events:none;
@@ -118,7 +118,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 .bubble .x svg{width:16px;height:16px}
 .gm.x:link,.gm.x{cursor:pointer;border:0}
 @media(max-width:700px){
-  .bubble{padding:28px 22px 24px}
+  .bubble{padding:28px 22px 24px;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
   .bubble .cols{grid-template-columns:minmax(0,1fr)}
   /* images become a swipeable carousel on small screens */
   .bubble .shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
