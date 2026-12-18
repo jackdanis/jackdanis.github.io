@@ -80,7 +80,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 .bubble.tint-pink{background:linear-gradient(#FFF6F8,#F7E2E8);box-shadow:0 0 0 2px #E9C4CE}
 .bubble.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
 .bubble p,.bubble dt,.bubble .shot,.bubble .facts h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.bubble h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:400 34px/1.1 "Jack Danis Display",sans-serif}
+.bubble h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;padding-right:52px;font:400 34px/1.1 "Jack Danis Display",sans-serif}
 .bubble h2 img{width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply}
 .bubble .todo{color:#8C95A3;font-style:italic}
 .bubble .gm.off{opacity:.45;pointer-events:none}
@@ -343,13 +343,14 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
     <aside class="facts">
       <h3>Key facts</h3>
       <dl>
-        <dt>Includes</dt><dd>iD Tech, Ranch Bucket Brands, internships</dd>
+        <dt>Includes</dt><dd>iD Tech, Ranch Bucket Brands, IT Partner, internships</dd>
       </dl>
     </aside>
   </div>
   <div class="links">
     <a class="gm" href="#bubble-idtech" data-sub="bubble-idtech"><img class="ic" src="images/logos/idtech.png" alt="">iD Tech</a>
     <a class="gm" href="#bubble-ranchbucket" data-sub="bubble-ranchbucket"><img class="ic" src="images/logos/ranchbucket.png" alt="">Ranch Bucket Brands</a>
+    <a class="gm" href="#bubble-itpartner" data-sub="bubble-itpartner"><img class="ic" src="images/logos/itpartner.png" alt="">IT Partner</a>
     <span class="gm off">Internships to add</span>
   </div>
 </section>
@@ -395,6 +396,27 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
     <span class="gm off">Link to add</span>
   </div>
 </section>
+<section class="bubble sub" id="bubble-itpartner" data-parent="bubble-other" role="dialog" aria-modal="true" aria-labelledby="bitpartner-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Other Work"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bitpartner-title"><img src="images/logos/itpartner.png" alt="">IT Partner LLC</h2>
+  <p class="place">Boulder, Colorado &amp; remote</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Recommended how the company speaks to customers across its site and platforms, rewrote and optimized the main website copy, and scripted and edited two video ads for email marketing.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Role</dt><dd>Digital Content Creator</dd>
+        <dt>When</dt><dd>Jun to Aug 2022</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://o365hq.com" target="_blank" rel="noopener">Website</a>
+  </div>
+</section>
 <!-- Collection template: fill in description, images, facts and links -->
 <!-- Collection template: fill in description, images, facts and links -->
 <!-- Collection template: fill in description, images, facts and links -->
@@ -410,12 +432,159 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
     <aside class="facts">
       <h3>Key facts</h3>
       <dl>
-        <dt>Projects</dt><dd class="todo">To add</dd>
+        <dt>Projects</dt><dd>7</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="#bubble-graphicdesign" data-sub="bubble-graphicdesign">Graphic Design</a>
+    <a class="gm" href="#bubble-3dmodelling" data-sub="bubble-3dmodelling">3D Modelling</a>
+    <a class="gm" href="#bubble-programming" data-sub="bubble-programming">Programming</a>
+    <a class="gm" href="#bubble-installation" data-sub="bubble-installation">Installation Art</a>
+    <a class="gm" href="#bubble-business" data-sub="bubble-business">Business Pitches</a>
+    <a class="gm" href="#bubble-projectm" data-sub="bubble-projectm">Project M</a>
+    <a class="gm" href="#bubble-unreal" data-sub="bubble-unreal">Unreal Demo</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-graphicdesign" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bgraphicdesign-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Personal Projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bgraphicdesign-title">Graphic Design</h2>
+  <p class="place">CU Boulder</p>
+  <div class="cols">
+    <div class="copy">
+      <p>These projects were created during my time at CU Boulder. They gave me a great deal of experience working under heavy time constraints.</p>
+      <div class="shots"><div class="shot pic"><img src="images/Accordion%20Book-1.png" alt="Accordion Book"></div><div class="shot pic"><img src="images/GraphicDesigns/MileHighPNG.png" alt="Mile High Horror Film Festival poster"></div><div class="shot pic"><img src="images/GraphicDesigns/GrassRoutes66.png" alt="Grass Routes 66 design"></div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Includes</dt><dd>Accordion Book, Mile High Horror Film Festival, hobby designs</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="images/Accordion%20Book.pdf" target="_blank" rel="noopener">Accordion Book</a>
+    <a class="gm" href="images/GraphicDesigns/Mile%20High%20Horror%20Film%20Festival%20-%20Littleton,%20CO.pdf" target="_blank" rel="noopener">Mile High Horror</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-3dmodelling" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="b3dmodelling-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Personal Projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="b3dmodelling-title">3D Modelling</h2>
+  <p class="place">CU Boulder &amp; personal</p>
+  <div class="cols">
+    <div class="copy">
+      <p>Models built in AutoCAD Fusion for ATLAS - Form: a Nintendo Wii recreation, a barstool and coffee table from real measurements, an installation render inspired by Blade Runner 2049, a Raspberry Pi portable case and a cabin. Personal Blender work: loading-screen animations, a Sweet Trip album art recreation and stylized water.</p>
+      <div class="shots"><div class="shot pic"><img src="images/3DModels/JackDanis_Wii.png" alt="Nintendo Wii recreation"></div><div class="shot pic"><img src="images/3DModels/RoomRender1.png" alt="Installation render inspired by Blade Runner 2049"></div><div class="shot pic"><img src="images/3DModels/RaspberryPiRender.png" alt="Raspberry Pi portable case"></div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Tools</dt><dd>AutoCAD Fusion, Blender</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://youtu.be/8oJySsfoH7E" target="_blank" rel="noopener">Sweet Trip video</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-programming" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bprogramming-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Personal Projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bprogramming-title">Programming</h2>
+  <p class="place">CU Boulder ATLAS</p>
+  <div class="cols">
+    <div class="copy">
+      <p>A music player, p5.js sketches and ATLAS web assignments.</p>
+      <div class="shots"><div class="shot pic"><img src="images/Programming/MusicPlayer.png" alt="Music player"></div><div class="shot pic"><img src="images/Programming/p5js.png" alt="p5.js projects"></div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Tools</dt><dd>JavaScript, p5.js</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="projects/college/PersonalProj/MusicPlayer/music.html" target="_blank" rel="noopener">Music Player</a>
+    <a class="gm" href="projects/college/p5Projects/p5demo.html" target="_blank" rel="noopener">p5 Projects</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-installation" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="binstallation-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Personal Projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="binstallation-title">Installation Art</h2>
+  <p class="place">Lichen Art Project</p>
+  <div class="cols">
+    <div class="copy">
+      <p>A collaborative effort between myself and artist Jenna Hissong.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>With</dt><dd>Jenna Hissong</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://youtu.be/oF4sRu7VOPU" target="_blank" rel="noopener">Video</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-business" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bbusiness-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Personal Projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bbusiness-title">Business Pitches</h2>
+  <p class="place">CU Boulder, Leeds School of Business</p>
+  <div class="cols">
+    <div class="copy">
+      <p>NutriGO: a semester-long project with four other students to build a full marketing plan and company structure. I made the mockups, renderings and logos, and worked on the math.</p>
+      <div class="shots"><div class="shot pic"><img src="images/NutriGOLogo.png" alt="NutriGO logo"></div><div class="shot pic"><img src="images/NutriGOPromo1.png" alt="NutriGO promo"></div><div class="shot pic"><img src="images/NutriGOCan1.png" alt="NutriGO can render"></div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Project</dt><dd>NutriGO</dd>
+        <dt>Team</dt><dd>5 students</dd>
       </dl>
     </aside>
   </div>
   <div class="links">
     <span class="gm off">Link to add</span>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-projectm" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bprojectm-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Personal Projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bprojectm-title">Project M</h2>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Status</dt><dd><span class="todo">To add</span></dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://youtu.be/tUm3vI8QQ9s" target="_blank" rel="noopener">Video</a>
+  </div>
+</section>
+<section class="bubble sub" id="bubble-unreal" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bunreal-title" hidden>
+  <button class="gm x back" type="button" aria-label="Back to Personal Projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bunreal-title">Unreal Demo</h2>
+  <div class="cols">
+    <div class="copy">
+      <p class="todo">Description to add.</p>
+      <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
+    </div>
+    <aside class="facts">
+      <h3>Key facts</h3>
+      <dl>
+        <dt>Status</dt><dd><span class="todo">To add</span></dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="links">
+    <a class="gm" href="https://mega.nz/folder/K1EhAKAL#B24eS1qRSN_d14aXHYfDUw" target="_blank" rel="noopener">Download</a>
   </div>
 </section>
 <!-- Collection template: fill in description, images, facts and links -->
@@ -436,7 +605,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
     </aside>
   </div>
   <div class="links">
-    <span class="gm off">Link to add</span>
+    <a class="gm" href="projects/web-ski/" target="_blank" rel="noopener">Play</a>
   </div>
 </section>
 <!-- Collection template: fill in description, images, facts and links -->
