@@ -102,6 +102,11 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 .bubble .shot.vid:hover .play{transform:scale(1.08)}
 .bubble .shot.vid:focus-visible{outline:none;box-shadow:0 0 0 3px #15B6C7,0 0 0 5px #1B2A4A}
 .bubble .shot.vid.on{cursor:default}.bubble .shot.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bubble .shots:has(> :nth-child(5)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  -webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.bubble .shots:has(> :nth-child(5))::-webkit-scrollbar{display:none}
+.bubble .shots:has(> :nth-child(5)) > .shot{flex:0 0 calc((100% - 20px) / 3.25);scroll-snap-align:start}
+.bubble .shot.loop video{width:100%;height:100%;object-fit:contain;display:block}
 .bubble .facts h3{margin:0 0 10px;font:600 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B1F2A}
 .bubble .facts dl{margin:0}.bubble .facts h3.sub{margin-top:18px}.bubble .facts .wins{margin:0;padding:0 0 0 18px;font:400 16px/1.35 "Jack Danis Display",sans-serif;color:#1B2A4A}.bubble .facts .wins li{margin:0 0 8px}.bubble .facts .wins li::marker{color:#6B1F2A}
 .bubble .facts dt{font-size:12px;color:#5A6478}
@@ -118,7 +123,8 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   .bubble .shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
     margin-left:-22px;margin-right:-22px;padding:0 22px 6px;scroll-padding:0 22px;scrollbar-width:none}
   .bubble .shots::-webkit-scrollbar{display:none}
-  .bubble .shot{flex:0 0 82%;scroll-snap-align:start}
+  .bubble .shot,.bubble .shots:has(> :nth-child(5)) > .shot{flex:0 0 82%;scroll-snap-align:start}
+  .bubble .shots:has(> :nth-child(5)){-webkit-mask:none;mask:none}
 }
 /* ---- Header: wordmark + segmented page switcher (Design Book style) ---- */
 </style>
@@ -452,7 +458,8 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="cols">
     <div class="copy">
       <p>These projects were created during my time at CU Boulder. They gave me a great deal of experience working under heavy time constraints.</p>
-      <div class="shots"><div class="shot pic"><img src="images/Accordion%20Book-1.png" alt="Accordion Book"></div><div class="shot pic"><img src="images/GraphicDesigns/MileHighPNG.png" alt="Mile High Horror Film Festival poster"></div><div class="shot pic"><img src="images/GraphicDesigns/GrassRoutes66.png" alt="Grass Routes 66 design"></div></div>
+      <div class="shots"><div class="shot pic"><img src="images/Accordion%20Book-1.png" alt="Accordion Book" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/MileHighPNG.png" alt="Mile High Horror Film Festival poster" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/ScanSummer.png" alt="Scan Summer" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/DissonanceCover.png" alt="Dissonance cover" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/ProtestArt.png" alt="Protest art" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/Hackthrough.png" alt="Hackthrough" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/Mind%20in%20the%20Program-Alt.png" alt="Mind in the Program" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/WindowsXP%20Border.png" alt="Windows XP border" loading="lazy"></div><div class="shot pic"><img src="images/GraphicDesigns/GrassRoutes66.png" alt="Grass Routes 66" loading="lazy"></div></div>
+
     </div>
     <aside class="facts">
       <h3>Key facts</h3>
@@ -473,7 +480,8 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="cols">
     <div class="copy">
       <p>Models built in AutoCAD Fusion for ATLAS - Form: a Nintendo Wii recreation, a barstool and coffee table from real measurements, an installation render inspired by Blade Runner 2049, a Raspberry Pi portable case and a cabin. Personal Blender work: loading-screen animations, a Sweet Trip album art recreation and stylized water.</p>
-      <div class="shots"><div class="shot pic"><img src="images/3DModels/JackDanis_Wii.png" alt="Nintendo Wii recreation"></div><div class="shot pic"><img src="images/3DModels/RoomRender1.png" alt="Installation render inspired by Blade Runner 2049"></div><div class="shot pic"><img src="images/3DModels/RaspberryPiRender.png" alt="Raspberry Pi portable case"></div><button class="shot vid" type="button" data-yt="8oJySsfoH7E" aria-label="Play Sweet Trip video"><img src="https://i.ytimg.com/vi/8oJySsfoH7E/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6v8.8L12.6 8z" fill="currentColor"/></svg></span></button></div>
+      <div class="shots"><div class="shot pic"><img src="images/3DModels/JackDanis_Wii.png" alt="Nintendo Wii drawing" loading="lazy"></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/wii.jpg" data-src="images/test/loops/wii.mp4" aria-label="Nintendo Wii model turntable"></video></div><div class="shot pic"><img src="images/3DModels/JackDanis_Chairv16.png" alt="Barstool measurements" loading="lazy"></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/chair.jpg" data-src="images/test/loops/chair.mp4" aria-label="Barstool model turntable"></video></div><div class="shot pic"><img src="images/3DModels/JackDanis_Table%20v12.png" alt="Coffee table measurements" loading="lazy"></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/table.jpg" data-src="images/test/loops/table.mp4" aria-label="Coffee table model turntable"></video></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/installation.jpg" data-src="images/test/loops/installation.mp4" aria-label="Installation art walkthrough"></video></div><div class="shot pic"><img src="images/3DModels/RoomRender1.png" alt="Installation render inspired by Blade Runner 2049" loading="lazy"></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/rasppi.jpg" data-src="images/test/loops/rasppi.mp4" aria-label="Raspberry Pi case turntable"></video></div><div class="shot pic"><img src="images/3DModels/RaspberryPiRender.png" alt="Raspberry Pi portable case" loading="lazy"></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/cabin.jpg" data-src="images/test/loops/cabin.mp4" aria-label="Cabin model"></video></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/loadingscreen1.jpg" data-src="images/test/loops/loadingscreen1.mp4" aria-label="Loading screen animation"></video></div><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/loadingscreen2.jpg" data-src="images/test/loops/loadingscreen2.mp4" aria-label="Loading screen animation"></video></div><button class="shot vid" type="button" data-yt="8oJySsfoH7E" aria-label="Play Sweet Trip video"><img src="https://i.ytimg.com/vi/8oJySsfoH7E/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6v8.8L12.6 8z" fill="currentColor"/></svg></span></button><div class="shot pic loop"><video muted loop playsinline preload="none" poster="images/test/loops/animewater.jpg" data-src="images/test/loops/animewater.mp4" aria-label="Stylized water"></video></div></div>
+
     </div>
     <aside class="facts">
       <h3>Key facts</h3>
@@ -490,7 +498,8 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="cols">
     <div class="copy">
       <p>A music player, p5.js sketches and ATLAS web assignments.</p>
-      <div class="shots"><div class="shot pic"><img src="images/Programming/MusicPlayer.png" alt="Music player"></div><div class="shot pic"><img src="images/Programming/p5js.png" alt="p5.js projects"></div><div class="shot">Image</div></div>
+      <div class="shots"><div class="shot pic"><img src="images/Programming/MusicPlayer.png" alt="Music player" loading="lazy"></div><div class="shot pic"><img src="images/Programming/p5js.png" alt="p5.js projects" loading="lazy"></div></div>
+
     </div>
     <aside class="facts">
       <h3>Key facts</h3>
@@ -502,6 +511,12 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="links">
     <a class="gm" href="projects/college/PersonalProj/MusicPlayer/music.html" target="_blank" rel="noopener">Music Player</a>
     <a class="gm" href="projects/college/p5Projects/p5demo.html" target="_blank" rel="noopener">p5 Projects</a>
+    <a class="gm" href="projects/college/ICA&amp;Assignments/Assignment_2_Basic_Website/Assignment2.html" target="_blank" rel="noopener">Basic Website</a>
+    <a class="gm" href="projects/college/ICA&amp;Assignments/Assignment_3_Encyclopedia/Assignment3.html" target="_blank" rel="noopener">Encyclopedia</a>
+    <a class="gm" href="projects/college/ICA&amp;Assignments/Assignment_8/assignment8.html" target="_blank" rel="noopener">Story Generator</a>
+    <a class="gm" href="projects/college/ICA&amp;Assignments/Assignment_9/index.html" target="_blank" rel="noopener">Image Gallery</a>
+    <a class="gm" href="projects/college/ICA&amp;Assignments/Assignment11_ElectricBoogaloo/assignment11.html" target="_blank" rel="noopener">Pokémon Generator</a>
+    <a class="gm" href="projects/college/ICA&amp;Assignments/wa12/wa12.html" target="_blank" rel="noopener">Phone Number UI</a>
   </div>
 </section>
 <section class="bubble sub" id="bubble-installation" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="binstallation-title" hidden>
@@ -527,8 +542,9 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <p class="place">CU Boulder, Leeds School of Business</p>
   <div class="cols">
     <div class="copy">
-      <p>NutriGO: a semester-long project with four other students to build a full marketing plan and company structure. I made the mockups, renderings and logos, and worked on the math.</p>
-      <div class="shots"><div class="shot pic"><img src="images/NutriGOLogo.png" alt="NutriGO logo"></div><div class="shot pic"><img src="images/NutriGOPromo1.png" alt="NutriGO promo"></div><div class="shot pic"><img src="images/NutriGOCan1.png" alt="NutriGO can render"></div></div>
+      <p>NutriGO: a semester-long project with four other students to build a full marketing plan and company structure. I made the mockups, renderings and logos, and worked on the math. We tested the designs with a survey of our target audience and got great feedback.</p>
+      <div class="shots"><div class="shot pic"><img src="images/NutriGOPromo1.png" alt="NutriGO promo" loading="lazy"></div><div class="shot pic"><img src="images/NutriGOLogo.png" alt="NutriGO logo" loading="lazy"></div><div class="shot pic"><img src="images/NutriGOCan1.png" alt="NutriGO can render" loading="lazy"></div><div class="shot pic"><img src="images/NutriGoCan2.png" alt="NutriGO can render" loading="lazy"></div><div class="shot pic"><img src="images/NutriGoBevWrap2.png" alt="NutriGO beverage wrap" loading="lazy"></div></div>
+
     </div>
     <aside class="facts">
       <h3>Key facts</h3>
@@ -537,9 +553,6 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
         <dt>Team</dt><dd>5 students</dd>
       </dl>
     </aside>
-  </div>
-  <div class="links">
-    <span class="gm off">Link to add</span>
   </div>
 </section>
 <section class="bubble sub" id="bubble-projectm" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bprojectm-title" hidden>
@@ -1011,6 +1024,22 @@ document.querySelectorAll('.shot.vid').forEach(v => v.addEventListener('click', 
 }));
 new MutationObserver(ms => ms.forEach(m => { if (m.target.hidden) m.target.querySelectorAll('.shot.vid.on').forEach(v => { v.innerHTML = v.dataset.thumb; v.classList.remove('on'); }); }))
   .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+// long image rows: the mouse wheel scrolls them sideways
+document.querySelectorAll('.bubble .shots').forEach(r => r.addEventListener('wheel', e => {
+  if (r.scrollWidth <= r.clientWidth + 1 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = r.scrollWidth - r.clientWidth, x = r.scrollLeft;
+  if ((e.deltaY < 0 && x <= 0) || (e.deltaY > 0 && x >= max - 1)) return;
+  e.preventDefault(); r.scrollLeft = x + e.deltaY;
+}, { passive: false }));
+// looping clips (old gifs as small mp4s): load and play only while their window is open
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+new MutationObserver(ms => ms.forEach(m => { if (!m.target.classList || !m.target.classList.contains('bubble')) return;
+  m.target.querySelectorAll('video[data-src]').forEach(v => {
+    if (m.target.hidden) { v.pause(); return; }
+    if (!v.src) v.src = v.dataset.src;
+    if (!still) v.play().catch(() => {});
+  });
+})).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
 addEventListener('pointerdown', e => { if (M.open && M.open.classList.contains('show') && !M.open.contains(e.target)) dismiss(); });
 addEventListener('resize', () => { if (M.open) M.target = bubbleTarget(M.open); });
