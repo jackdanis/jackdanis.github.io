@@ -823,7 +823,9 @@ a.resumebtn {
 .macwin-title { padding: 0 8px; background: #fff; font-family: var(--font-family); font-size: 13px; line-height: 20px; }
 .macwin-body { position: relative; height: 520px; overflow: hidden; }
 .lean, .lean-corner img { display: block; image-rendering: pixelated; pointer-events: none; }
-.lean { position: absolute; right: 0; bottom: 0; }
+.lean { position: absolute; right: 0; bottom: -10px; }
+/* his fingers poke just past the window's bottom frame (same pixels as the cutout, drawn above the border) */
+.lean-hand { position: absolute; right: 234px; bottom: -10px; z-index: 1; display: block; image-rendering: pixelated; pointer-events: none; }
 /* the phone cutout hangs off the screen edge, so the box crops what would overflow */
 .lean-corner { display: none; position: absolute; right: 0; bottom: 0; width: 187px; height: 317px; overflow: hidden; }
 
