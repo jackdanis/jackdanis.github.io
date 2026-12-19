@@ -803,9 +803,9 @@ a.resumebtn {
 /* resume button: the glossy pill from the Work page, kept at the old button's size and spot */
 .resume-btn, .resume-btn:visited {
   position: relative; z-index: 1; isolation: isolate; overflow: hidden; align-self: flex-start; margin-top: 20px;
-  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px;
   border-radius: 999px; background: linear-gradient(#fff, #E9EDF1); box-shadow: 0 0 0 2px #C8D0DD, inset 0 0 10px rgba(14,23,43,.05);
-  font: 400 17px/1 "Jack Danis Display", sans-serif; color: #1B2A4A; text-decoration: none; white-space: nowrap;
+  font: 400 15px/1 "Jack Danis Display", sans-serif; color: #1B2A4A; text-decoration: none; white-space: nowrap;
   transition: box-shadow .2s, background .2s;
 }
 .resume-btn::after { content: ""; position: absolute; left: 9%; right: 9%; top: 3px; height: 46%; border-radius: 999px;
@@ -836,7 +836,7 @@ a.resumebtn {
 
 @media (max-width: 1200px) {
   .home { justify-content: flex-start; gap: 18px; padding-top: 120px; }
-  .resume-btn { margin-top: 16px; padding: 0 24px; font-size: 16px; }
+  .resume-btn { margin-top: 16px; padding: 0 18px; font-size: 14px; }
 }
 @media (max-width: 720px) {
   .home-hello { font-size: 36px; line-height: 1.1; }
