@@ -799,13 +799,21 @@ a.resumebtn {
 }
 @keyframes rainbow { from { background-position: 0 0; } to { background-position: 0 .96em; } }
 @media (prefers-reduced-motion: reduce) { .rainbow { animation: none; } }
+@font-face { font-family: "Jack Danis Display"; src: url(fonts/JackDanisDisplay-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+/* resume button: the glossy pill from the Work page, kept at the old button's size and spot */
 .resume-btn, .resume-btn:visited {
-  position: relative; z-index: 1; align-self: flex-start; margin-top: 20px;
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px;
-  border: 2px solid #000; border-radius: 10px; background: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000;
-  font-family: var(--font-family); font-size: 15px; color: #000; text-decoration: none; white-space: nowrap;
+  position: relative; z-index: 1; isolation: isolate; overflow: hidden; align-self: flex-start; margin-top: 20px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px;
+  border-radius: 999px; background: linear-gradient(#fff, #E9EDF1); box-shadow: 0 0 0 2px #C8D0DD, inset 0 0 10px rgba(14,23,43,.05);
+  font: 400 17px/1 "Jack Danis Display", sans-serif; color: #1B2A4A; text-decoration: none; white-space: nowrap;
+  transition: box-shadow .2s, background .2s;
 }
-.resume-btn:hover { background: #000; color: #fff; }
+.resume-btn::after { content: ""; position: absolute; left: 9%; right: 9%; top: 3px; height: 46%; border-radius: 999px;
+  background: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,0)); pointer-events: none; z-index: -1; }
+.resume-btn:hover { color: #1B2A4A; box-shadow: 0 0 0 3px #15B6C7, 0 0 18px rgba(21,182,199,.55); }
+.resume-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px #15B6C7, 0 0 0 5px #1B2A4A, 0 0 18px rgba(21,182,199,.45); }
+.resume-btn:active { color: #1B2A4A; background: linear-gradient(#E9EDF1, #fff); }
+.resume-btn:active::after { opacity: .35; }
 .macwin { position: absolute; right: clamp(24px, 9.7vw, 140px); top: 50%; transform: translateY(-50%); width: 360px; border: 1px solid #000; background: #fff; box-shadow: 2px 2px 0 #000; }
 .macwin-bar {
   position: relative; height: 20px; border-bottom: 1px solid #000; display: flex; align-items: center; justify-content: center;
@@ -821,7 +829,7 @@ a.resumebtn {
 
 @media (max-width: 1200px) {
   .home { justify-content: flex-start; gap: 18px; padding-top: 120px; }
-  .resume-btn { margin-top: 16px; padding: 0 24px; font-size: 14px; }
+  .resume-btn { margin-top: 16px; padding: 0 24px; font-size: 16px; }
   .macwin { display: none; }
   .lean-corner { display: block; }
 }
