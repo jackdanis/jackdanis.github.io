@@ -998,7 +998,7 @@ function closeBubble(){
     btns.forEach(b => { b.picked = false; b.pop = 0; b.el.style.pointerEvents = ''; });
   }, 800 * D);
 }
-// click sound for the job and collection buttons (not sub-buttons or header); decoded at page load
+// click sound for the job and collection buttons and the big tiles (not pill sub-buttons or header); decoded at page load
 const clickSnd = (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return () => {};
   let ctx = null, buf = null;
@@ -1034,7 +1034,7 @@ const closeSnd = (() => {
 })();
 document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('pointerdown', () => { if (M.open && !M.swapping) closeSnd(); }));
 function dismiss(){ if (!M.open || M.swapping) return; closeSnd(); const up = M.open.dataset.parent; up ? swapBubble(up) : closeBubble(); }
-document.querySelectorAll('.bubble [data-sub]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); swapBubble(a.dataset.sub); }));
+document.querySelectorAll('.bubble [data-sub]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (a.closest('.tiles')) clickSnd(); swapBubble(a.dataset.sub); }));
 document.querySelectorAll('.bubble .x').forEach(x => x.addEventListener('click', dismiss));
 // video slots: thumbnail until clicked, then the player loads in place; reset when the window closes
 document.querySelectorAll('.shot.vid').forEach(v => v.addEventListener('click', () => {
