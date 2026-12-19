@@ -833,8 +833,8 @@ a.resumebtn {
 .home.stacked .home-hello { grid-column: 1 / -1; }
 .home.stacked .resume-btn { align-self: start; }
 .home.stacked .macwin { position: relative; right: auto; top: auto; transform: none; transform-origin: top right; justify-self: end; align-self: start; margin-top: 16px; }
-.home.stacked.column .macwin { grid-column: 1 / -1; grid-row: 2; margin-top: 8px; }
-.home.stacked.column .resume-btn { grid-column: 1 / -1; grid-row: 3; justify-self: end; margin-top: 24px; }
+.home.stacked.column .macwin { grid-column: 1 / -1; grid-row: 2; justify-self: center; transform-origin: top center; margin-top: 8px; }
+.home.stacked.column .resume-btn { grid-column: 1 / -1; grid-row: 3; justify-self: center; margin-top: 24px; }
 
 @media (max-width: 1200px) {
   .home { justify-content: flex-start; gap: 18px; padding-top: 120px; }

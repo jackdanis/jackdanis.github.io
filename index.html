@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jack Danis @ GitHub</title>
-    <link rel="stylesheet" href="style.css?v=20261219f">
+    <link rel="stylesheet" href="style.css?v=20261219g">
     <link rel="stylesheet" href="header.css?v=20261219">
 </head>
 <body class="home-page">
@@ -42,7 +42,7 @@
   if (!home || !win) return;
   var hello = home.querySelector('.home-hello'), btn = home.querySelector('.resume-btn'), GAP = 16, W = 362, H = 542;
   function fit() {
-    home.classList.remove('stacked', 'column'); win.style.transform = win.style.margin = btn.style.marginRight = '';
+    home.classList.remove('stacked', 'column'); win.style.transform = win.style.margin = '';
     var r = document.createRange(); r.selectNodeContents(hello);
     var t = r.getBoundingClientRect(), w = win.getBoundingClientRect();
     if (t.right + GAP <= w.left) return;
@@ -53,16 +53,17 @@
     var wide = home.clientWidth - parseFloat(cs.paddingLeft) - edge - btn.offsetWidth - GAP;
     var room = innerHeight - win.getBoundingClientRect().top - 56; // keep the whole window on screen, above the footer
     var s = Math.min(1, wide / W, room / H);
-    if (s < 0.6) {
-      // phones: the window keeps the size it would have beside the button, and the button moves below it
-      home.classList.add('column');
-      btn.style.marginRight = win.style.marginRight; // right edge lines up with the window
-      s = Math.min(1, wide / W);
-    }
     // scale smoothly with a transform (Safari handles it the same as other browsers), then
     // pull the margins in so the page only reserves the scaled size
+    if (s < 0.6) {
+      // phones: the window keeps the size it would have beside the button, centred, with the button centred below it
+      home.classList.add('column');
+      s = Math.min(1, wide / W);
+      win.style.marginLeft = win.style.marginRight = -(W * (1 - s) / 2) + 'px';
+    } else {
+      win.style.marginLeft = -(W * (1 - s)) + 'px';
+    }
     win.style.transform = 'scale(' + s + ')';
-    win.style.marginLeft = -(W * (1 - s)) + 'px';
     win.style.marginBottom = -(H * (1 - s)) + 'px';
   }
   fit(); addEventListener('resize', fit);
