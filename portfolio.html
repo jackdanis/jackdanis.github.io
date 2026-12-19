@@ -631,9 +631,12 @@ const K = {
   stiffness: 140,  // spring pull back to target
   damping: 11,     // higher = less wobble
   cell: 4,         // shadow pixel size (px)
-  fogEdge: 9,      // width of the soft edge, inside the boundary (px)
-  fogSpeed: 0.35,  // how fast the fog flows (downward)
-  box: {side: 3, top: 2, bottom: 12}, // shadow boundary beyond each button (px)
+  fogEdge: 12,     // width of the edge band where squares live and die (px)
+  fogSpeed: 0.35,  // how fast edge squares cycle (and the drip runs down)
+  box: {left: 2, right: 14, top: 2, bottom: 20}, // shadow boundary beyond each button (px): light from the upper left, so it rests right and below
+  shadowShift: 0.5, // how far the tilt nudges the shadow from its centred rest (px per degree)
+  shadowStiff: 30, // the shadow's own spring: lower = lazier than the button
+  shadowDamp: 9,
   speed: 2,        // transition speed: 1 = original, 2 = twice as fast
 };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -642,7 +645,7 @@ document.documentElement.style.setProperty('--tm', 1 / K.speed); // CSS transiti
 // ---- Buttons ----
 const btns = [...document.querySelectorAll('.slot')].map((slot, i) => ({
   slot, el: slot.firstElementChild, phase: i * 1.7 + 0.4, hover: false,
-  rx: {p:0,v:0}, ry: {p:0,v:0}, lift: {p:0,v:0}, r: null,
+  rx: {p:0,v:0}, ry: {p:0,v:0}, lift: {p:0,v:0}, sx: {p:0,v:0}, sy: {p:0,v:0}, r: null,
 }));
 btns.forEach(b => {
   b.el.addEventListener('pointerenter', () => b.hover = true);
@@ -661,6 +664,7 @@ addEventListener('pointermove', e => {
 });
 document.addEventListener('pointerleave', () => mouse.in = false);
 
+function springK(s, target, dt, k, c){ s.v += (k * (target - s.p) - c * s.v) * dt; s.p += s.v * dt; }
 function spring(s, target, dt){
   s.v += (K.stiffness * (target - s.p) - K.damping * s.v) * dt;
   s.p += s.v * dt;
@@ -712,13 +716,20 @@ void main(){
   for (int i = 0; i < ${MAXS}; i++){
     if (float(i) >= uB.y) break;
     float di = rr(ctr, uS[i].xy, uS[i].zw, pick(uR[i/4], i - (i/4)*4));
-    if (di < d){ d = di; bt = clamp((ctr.y - uS[i].y - uS[i].w*.5 + 16.) / 16., 0., 1.); }
+    if (di < d){ d = di; bt = clamp((ctr.y - uS[i].y - uS[i].w*.5 + 22.) / 22., 0., 1.); }
   }
   if (d >= 0.) discard;                                            // never past the boundary
-  float edge = clamp(1. + d / F, 0., 1.);
-  // fog flows downward; it only eats inward, and more along the bottom (the drip)
-  if (edge > 0.) d += fbm(ctr * vec2(.035, .05) + vec2(ft * .2, -ft)) * (3. + 6. * bt) * edge;
   float c = clamp(-d / F, 0., 1.);
+  if (c < 1.){
+    // every edge square has its own life: it pops in, grows, shrinks and vanishes on its own timer.
+    // Along the bottom the timers run as a downward wave, so squares shed off the edge (the drip).
+    vec2 cell = floor(ctr / C);
+    float h1 = tab(cell.x, cell.y), h2 = tab(cell.y + 37., cell.x + 101.);
+    if (h2 > c * 1.35 + .15) discard;                              // sparser toward the edge
+    float ph = fract(ft * (1.1 + 1.3 * h2) + h1 - cell.y * .09 * bt);
+    float life = sin(3.14159 * ph);
+    c *= mix(life, 1., smoothstep(.7, 1., c));                      // the inside stays solid
+  }
   if (c < .06) discard;
   vec2 l = abs(px - ctr); float h = C * c * .5;                   // squares shrink toward the edge
   float a = clamp((h - l.x)*dpr + .5, 0., 1.) * clamp((h - l.y)*dpr + .5, 0., 1.);
@@ -833,11 +844,11 @@ function drawShadow(t){
     const lift = b.lift.p, B = K.box;
     // the boundary follows the button's tilt; downward travel is capped so it
     // doesn't sink far when the cursor is near the top of the page
-    const oy = b.rx.p * 1.4;
-    let w = r.width + B.side * 2, h = r.height + B.top + B.bottom + lift * 4;
-    const cx = r.left + r.width/2 - b.ry.p * 1.4;
+    const oy = b.sx.p * K.shadowShift;
+    let w = r.width + B.left + B.right, h = r.height + B.top + B.bottom + lift * 4;
+    const cx = r.left - B.left + w/2 - b.sy.p * K.shadowShift;
     const cy = r.top - B.top + h/2 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
-    let scx = cx, scy = cy, rad = Math.min(h / 2, (b.rad || h / 2) + B.side);
+    let scx = cx, scy = cy, rad = Math.min(h / 2, (b.rad || h / 2) + (B.left + B.right) / 2);
     // coalesce: every boundary slides and grows into the window's
     if (M.m > 0 && M.target){
       const e = ease(M.m), T = M.target, tcy = T.cy + scrollY;
@@ -865,13 +876,18 @@ function drawShadow(t){
       for (const sh of rowS){
         if (i < sh.ca || i > sh.cb) continue;
         const dd = rrDist(x, y, sh.x, sh.y, sh.w, sh.h, sh.rad);
-        if (dd < d){ d = dd; bt = Math.max(0, Math.min(1, (y - sh.y - sh.h/2 + 16) / 16)); }
+        if (dd < d){ d = dd; bt = Math.max(0, Math.min(1, (y - sh.y - sh.h/2 + 22) / 22)); }
       }
       if (d >= 0) continue; // never past the boundary
-      // fog flows downward; it only eats inward, and more along the bottom (the drip)
-      const edge = Math.max(0, Math.min(1, 1 + d / F));
-      if (edge > 0) d += fbm(x * 0.035 + ft * 0.2, y * 0.05 - ft) * (3 + 6 * bt) * edge;
-      const c = -d / F;
+      let c = Math.min(1, -d / F);
+      if (c < 1){
+        // edge squares live and die on their own timers; downward wave along the bottom
+        const h1 = NTAB[(j & 255) * 256 + (i & 255)], h2 = NTAB[((i + 101) & 255) * 256 + ((j + 37) & 255)];
+        if (h2 > c * 1.35 + .15) continue;
+        const ph = ft * (1.1 + 1.3 * h2) + h1 - j * .09 * bt, f = ph - Math.floor(ph);
+        const k = Math.max(0, Math.min(1, (c - .7) / .3)), sm = k * k * (3 - 2 * k);
+        c *= Math.sin(Math.PI * f) * (1 - sm) + sm;
+      }
       cover[j * cols + i] = c < 0 ? 0 : c > 1 ? 1 : c;
     }
   }
@@ -909,6 +925,8 @@ function frame(now){
     ty += Math.cos(t * 0.7 + b.phase * 1.3) * 1.6;
     if (reduce) tx = ty = 0; // still pills for people who turn motion off
     spring(b.ry, tx, dt); spring(b.rx, -ty, dt); spring(b.lift, b.hover ? 1 : 0, dt);
+    // the shadow chases the button's tilt on its own, slower spring
+    springK(b.sy, b.ry.p, dt, K.shadowStiff, K.shadowDamp); springK(b.sx, b.rx.p, dt, K.shadowStiff, K.shadowDamp);
     const ry = b.ry.p, rx = b.rx.p, L = b.lift.p;
     // Galaxy-style exit: the picked pill pops, the rest shrink as they fade
     const sc = (1 + L * 0.04) * (b.picked ? 1 + 0.16 * Math.sin(Math.PI * Math.min(b.pop, 1)) : 0.8 + 0.2 * b.fade);
@@ -952,7 +970,7 @@ function runTweens(now){
 }
 function bubbleTarget(el){
   const B = K.box, h = el.offsetHeight + B.top + B.bottom;
-  return {cx: VW / 2, cy: VH / 2 + 28 - el.offsetHeight / 2 - B.top + h / 2, w: el.offsetWidth + B.side * 2, h, r: 32 + B.side};
+  return {cx: VW / 2 + (B.right - B.left) / 2, cy: VH / 2 + 28 - el.offsetHeight / 2 - B.top + h / 2, w: el.offsetWidth + B.left + B.right, h, r: 32 + (B.left + B.right) / 2};
 }
 function openBubble(id, picked){
   const el = document.getElementById(id); if (!el || M.open) return;
