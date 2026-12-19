@@ -116,7 +116,8 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 .bubble .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 4px}
 .bubble .tiles .gm.glass{height:124px;padding:0 10px;font-size:18px;gap:10px}
 .bubble .tiles .gm.glass .ic{width:40px;height:40px}
-@media(max-width:700px){.bubble .tiles{gap:10px}.bubble .tiles .gm.glass{height:104px;font-size:14px;gap:8px;border-radius:18px}.bubble .tiles .gm.glass .ic{width:32px;height:32px}}
+.bubble .tiles.small{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bubble .tiles.small .gm.glass{height:auto;aspect-ratio:1;font-size:14px;padding:0 6px;border-radius:18px}
+@media(max-width:700px){.bubble .tiles{gap:10px}.bubble .tiles .gm.glass{height:104px;font-size:14px;gap:8px;border-radius:18px}.bubble .tiles .gm.glass .ic{width:32px;height:32px}.bubble .tiles.small{gap:8px}.bubble .tiles.small .gm.glass{font-size:10px;padding:0 2px;border-radius:14px}}
 .bubble .x{position:absolute;top:18px;right:18px;width:44px;height:44px;padding:0;border-radius:50%}
 .bubble .x svg{width:16px;height:16px}
 .gm.x:link,.gm.x{cursor:pointer;border:0}
@@ -433,7 +434,15 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="cols">
     <div class="copy">
       <p class="todo">Description to add.</p>
-      <div class="shots"><div class="shot pic"><img src="images/portfolio/graphic-design-lokland-logo.png" alt="Lokland logo" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-chair-measurements.jpg" alt="Barstool measurements sketch" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-table-measurements.jpg" alt="Coffee table measurements sketch" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-gyroid-render.jpg" alt="Gyroid render" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-installation-sketch.jpg" alt="Blade Runner therapy room sketch" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-room-render-2.jpg" alt="Installation room render" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-room-render-5.jpg" alt="Installation room render" loading="lazy"></div></div>
+      <div class="tiles small">
+        <a class="gm glass" href="#bubble-graphicdesign" data-sub="bubble-graphicdesign">Graphic Design</a>
+        <a class="gm glass" href="#bubble-3dmodelling" data-sub="bubble-3dmodelling">3D Modelling</a>
+        <a class="gm glass" href="#bubble-programming" data-sub="bubble-programming">Programming</a>
+        <a class="gm glass" href="#bubble-installation" data-sub="bubble-installation">Installation Art</a>
+        <a class="gm glass" href="#bubble-business" data-sub="bubble-business">Business Pitches</a>
+        <a class="gm glass" href="#bubble-projectm" data-sub="bubble-projectm">Project M</a>
+        <a class="gm glass" href="#bubble-unreal" data-sub="bubble-unreal">Unreal Demo</a>
+      </div>
     </div>
     <aside class="facts">
       <h3>Key facts</h3>
@@ -441,15 +450,6 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
         <dt>Projects</dt><dd>7</dd>
       </dl>
     </aside>
-  </div>
-  <div class="links">
-    <a class="gm" href="#bubble-graphicdesign" data-sub="bubble-graphicdesign">Graphic Design</a>
-    <a class="gm" href="#bubble-3dmodelling" data-sub="bubble-3dmodelling">3D Modelling</a>
-    <a class="gm" href="#bubble-programming" data-sub="bubble-programming">Programming</a>
-    <a class="gm" href="#bubble-installation" data-sub="bubble-installation">Installation Art</a>
-    <a class="gm" href="#bubble-business" data-sub="bubble-business">Business Pitches</a>
-    <a class="gm" href="#bubble-projectm" data-sub="bubble-projectm">Project M</a>
-    <a class="gm" href="#bubble-unreal" data-sub="bubble-unreal">Unreal Demo</a>
   </div>
 </section>
 <section class="bubble sub" id="bubble-graphicdesign" data-parent="bubble-personal" role="dialog" aria-modal="true" aria-labelledby="bgraphicdesign-title" hidden>
@@ -459,7 +459,7 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="cols">
     <div class="copy">
       <p>These projects were created during my time at CU Boulder. They gave me a great deal of experience working under heavy time constraints.</p>
-      <div class="shots"><div class="shot pic"><img src="images/portfolio/graphic-design-accordion-book.png" alt="Accordion Book" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-mile-high-horror-festival.png" alt="Mile High Horror Film Festival poster" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-scan-summer.png" alt="Scan Summer" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-dissonance-cover.png" alt="Dissonance cover" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-protest-art.png" alt="Protest art" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-hackthrough.png" alt="Hackthrough" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-mind-in-the-program.png" alt="Mind in the Program" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-windows-xp-border.png" alt="Windows XP border" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-grass-routes-66.png" alt="Grass Routes 66" loading="lazy"></div></div>
+      <div class="shots"><div class="shot pic"><img src="images/portfolio/graphic-design-accordion-book.png" alt="Accordion Book" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-mile-high-horror-festival.png" alt="Mile High Horror Film Festival poster" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-scan-summer.png" alt="Scan Summer" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-dissonance-cover.png" alt="Dissonance cover" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-protest-art.png" alt="Protest art" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-hackthrough.png" alt="Hackthrough" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-mind-in-the-program.png" alt="Mind in the Program" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-windows-xp-border.png" alt="Windows XP border" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-grass-routes-66.png" alt="Grass Routes 66" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/graphic-design-lokland-logo.png" alt="Lokland logo" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-chair-measurements.jpg" alt="Barstool measurements sketch" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-table-measurements.jpg" alt="Coffee table measurements sketch" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-gyroid-render.jpg" alt="Gyroid render" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-installation-sketch.jpg" alt="Blade Runner therapy room sketch" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-room-render-2.jpg" alt="Installation room render" loading="lazy"></div><div class="shot pic"><img src="images/portfolio/3d-room-render-5.jpg" alt="Installation room render" loading="lazy"></div></div>
 
     </div>
     <aside class="facts">
