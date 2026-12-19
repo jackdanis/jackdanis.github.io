@@ -631,8 +631,9 @@ const K = {
   stiffness: 140,  // spring pull back to target
   damping: 11,     // higher = less wobble
   cell: 6,         // shadow pixel size (px)
-  fogEdge: 30,     // width of the soft shadow edge (px)
-  fogSpeed: 0.35,  // how fast the fog edge drifts
+  fogEdge: 9,      // width of the soft edge, inside the boundary (px)
+  fogSpeed: 0.35,  // how fast the fog flows (downward)
+  box: {side: 3, top: 2, bottom: 12}, // shadow boundary beyond each button (px)
   speed: 2,        // transition speed: 1 = original, 2 = twice as fast
 };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -707,21 +708,17 @@ void main(){
   float dpr = uA.x, C = uA.y, F = uA.z, ft = uA.w;
   vec2 px = vec2(gl_FragCoord.x, uB.x - gl_FragCoord.y) / dpr;   // page px, top-left origin
   vec2 ctr = (floor(px / C) + .5) * C;                            // centre of this square
-  float d = 1e9;
+  float d = 1e9, bt = 0.;
   for (int i = 0; i < ${MAXS}; i++){
     if (float(i) >= uB.y) break;
-    d = min(d, rr(ctr, uS[i].xy, uS[i].zw, pick(uR[i/4], i - (i/4)*4)));
+    float di = rr(ctr, uS[i].xy, uS[i].zw, pick(uR[i/4], i - (i/4)*4));
+    if (di < d){ d = di; bt = clamp((ctr.y - uS[i].y - uS[i].w*.5 + 16.) / 16., 0., 1.); }
   }
-  if (d > F + 40.) discard;
-  float edge = max(0., 1. - abs(d - F*.3) / F);
-  if (edge > 0.) d += (fbm(ctr*.035 + vec2(ft, -ft*.7)) - .5) * 26. * edge;
-  for (int i = 0; i < ${MAXW}; i++){
-    if (float(i) >= uB.z) break;
-    vec4 w2 = uW[i/2]; vec2 p = (i - (i/2)*2) == 0 ? w2.xy : w2.zw;
-    float q = dot(ctr - p, ctr - p) / 400.;
-    if (q < 4.) d += pick(uWs[i/4], i - (i/4)*4) * 14. * exp(-q) * edge;
-  }
-  float c = clamp(1. - (d + F*.25) / F, 0., 1.);
+  if (d >= 0.) discard;                                            // never past the boundary
+  float edge = clamp(1. + d / F, 0., 1.);
+  // fog flows downward; it only eats inward, and more along the bottom (the drip)
+  if (edge > 0.) d += fbm(ctr * vec2(.035, .05) + vec2(ft * .2, -ft)) * (3. + 6. * bt) * edge;
+  float c = clamp(-d / F, 0., 1.);
   if (c < .06) discard;
   vec2 l = abs(px - ctr); float h = C * c * .5;                   // squares shrink toward the edge
   float a = clamp((h - l.x)*dpr + .5, 0., 1.) * clamp((h - l.y)*dpr + .5, 0., 1.);
@@ -820,7 +817,7 @@ function drawShadow(t){
     ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
-  const C = K.cell, F = K.fogEdge, pad = F + 40;
+  const C = K.cell, F = K.fogEdge, pad = C;
   cover.fill(0);
   let c0 = cols, c1 = 0, r0 = rows, r1 = 0;
   const ft = t * K.fogSpeed;
@@ -833,15 +830,15 @@ function drawShadow(t){
     if (merged && doneOne) break;
     const r = b.r; if (!r) continue;
     doneOne = true;
-    const lift = b.lift.p;
-    // shadow slides opposite the tilt; downward travel is capped so it
+    const lift = b.lift.p, B = K.box;
+    // the boundary follows the button's tilt; downward travel is capped so it
     // doesn't sink far when the cursor is near the top of the page
     const oy = b.rx.p * 1.4;
+    let w = r.width + B.side * 2, h = r.height + B.top + B.bottom + lift * 4;
     const cx = r.left + r.width/2 - b.ry.p * 1.4;
-    const cy = r.top + r.height/2 + 12 + lift * 10 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
-    let w = r.width * (1.02 + lift * 0.04), h = r.height * 1.04; // taller upward: top edge peeks above the button, bottom drip unchanged
-    let scx = cx, scy = cy, rad = Math.min(h / 2, b.rad || h / 2);
-    // coalesce: every pill's shadow slides and grows into the bubble's shadow
+    const cy = r.top - B.top + h/2 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
+    let scx = cx, scy = cy, rad = Math.min(h / 2, (b.rad || h / 2) + B.side);
+    // coalesce: every boundary slides and grows into the window's
     if (M.m > 0 && M.target){
       const e = ease(M.m), T = M.target, tcy = T.cy + scrollY;
       scx += (T.cx + scrollX - scx) * e; scy += (tcy - scy) * e;
@@ -864,22 +861,17 @@ function drawShadow(t){
     const y = (j + .5) * C;
     for (let i = c0; i <= c1; i++){
       const x = (i + .5) * C;
-      let d = Infinity;
+      let d = Infinity, bt = 0;
       for (const sh of rowS){
         if (i < sh.ca || i > sh.cb) continue;
         const dd = rrDist(x, y, sh.x, sh.y, sh.w, sh.h, sh.rad);
-        if (dd < d) d = dd;
+        if (dd < d){ d = dd; bt = Math.max(0, Math.min(1, (y - sh.y - sh.h/2 + 16) / 16)); }
       }
-      if (d > pad) continue;
-      // fog: noise only matters near the edge, the core stays solid
-      const edge = Math.max(0, 1 - Math.abs(d - F*0.3) / F);
-      if (edge > 0) d += (fbm(x * 0.035 + ft, y * 0.035 - ft * 0.7) - 0.5) * 26 * edge;
-      // cursor wake stirs the fog
-      for (const p of wake){
-        const q = ((x - p.x)**2 + (y - p.y)**2) / 400;
-        if (q < 4) d += p.s * 14 * Math.exp(-q) * edge;
-      }
-      let c = 1 - (d + F * 0.25) / F;          // 1 inside, 0 past the edge
+      if (d >= 0) continue; // never past the boundary
+      // fog flows downward; it only eats inward, and more along the bottom (the drip)
+      const edge = Math.max(0, Math.min(1, 1 + d / F));
+      if (edge > 0) d += fbm(x * 0.035 + ft * 0.2, y * 0.05 - ft) * (3 + 6 * bt) * edge;
+      const c = -d / F;
       cover[j * cols + i] = c < 0 ? 0 : c > 1 ? 1 : c;
     }
   }
@@ -959,7 +951,8 @@ function runTweens(now){
   }
 }
 function bubbleTarget(el){
-  return {cx: VW / 2, cy: (VH + 65) / 2 + 18, w: el.offsetWidth * 1.02, h: el.offsetHeight, r: 32};
+  const B = K.box, h = el.offsetHeight + B.top + B.bottom;
+  return {cx: VW / 2, cy: VH / 2 + 28 - el.offsetHeight / 2 - B.top + h / 2, w: el.offsetWidth + B.side * 2, h, r: 32 + B.side};
 }
 function openBubble(id, picked){
   const el = document.getElementById(id); if (!el || M.open) return;
