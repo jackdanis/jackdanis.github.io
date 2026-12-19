@@ -1,5 +1,20 @@
-/* crossfade between pages (Chrome, Edge, Safari 18.2+; others just switch) */
+/* page changes: crossfade by default; page-slide.js adds slide-next / slide-prev between the four tabs
+   (Chrome, Edge, Safari 18.2+; others just switch). The header has its own layer so it stays still. */
 @view-transition{navigation:auto}
+.jd-header{view-transition-name:jd-header}
+::view-transition-old(jd-header){display:none}
+::view-transition-new(jd-header){animation:none}
+.slide-next::view-transition-old(root),.slide-next::view-transition-new(root),
+.slide-prev::view-transition-old(root),.slide-prev::view-transition-new(root){animation:.45s cubic-bezier(.45,0,.2,1) both}
+.slide-next::view-transition-old(root){animation-name:jd-out-left}
+.slide-next::view-transition-new(root){animation-name:jd-in-right}
+.slide-prev::view-transition-old(root){animation-name:jd-out-right}
+.slide-prev::view-transition-new(root){animation-name:jd-in-left}
+@keyframes jd-out-left{to{transform:translateX(-100%)}}
+@keyframes jd-in-right{from{transform:translateX(100%)}}
+@keyframes jd-out-right{to{transform:translateX(100%)}}
+@keyframes jd-in-left{from{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.slide-next::view-transition-old(root),.slide-next::view-transition-new(root),.slide-prev::view-transition-old(root),.slide-prev::view-transition-new(root){animation:none}}
 /* Site header: Jack logo card + tabs as postcard cards hanging from the top of the screen.
    The current page hangs lowest; hovering a tab drops it partway with a little spring. */
 @font-face{font-family:"Jack Danis Display";src:url(fonts/JackDanisDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
