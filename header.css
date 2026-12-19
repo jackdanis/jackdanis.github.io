@@ -5,7 +5,7 @@
 ::view-transition-old(jd-header){display:none}
 ::view-transition-new(jd-header){animation:none}
 .slide-next::view-transition-old(root),.slide-next::view-transition-new(root),
-.slide-prev::view-transition-old(root),.slide-prev::view-transition-new(root){animation:.45s cubic-bezier(.45,0,.2,1) both}
+.slide-prev::view-transition-old(root),.slide-prev::view-transition-new(root){animation:.32s cubic-bezier(.3,0,.15,1) both}
 .slide-next::view-transition-old(root){animation-name:jd-out-left}
 .slide-next::view-transition-new(root){animation-name:jd-in-right}
 .slide-prev::view-transition-old(root){animation-name:jd-out-right}
