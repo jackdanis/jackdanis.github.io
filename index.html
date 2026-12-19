@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jack Danis @ GitHub</title>
-    <link rel="stylesheet" href="style.css?v=20261219c">
+    <link rel="stylesheet" href="style.css?v=20261219d">
     <link rel="stylesheet" href="header.css?v=20261219">
 </head>
 <body class="home-page">
@@ -30,15 +30,35 @@
           <img class="lean-hand" src="./images/lean-hand.png" alt="" width="28" height="28">
         </div>
       </main>
-      <div class="lean-corner" aria-hidden="true"><img src="./images/lean-corner.png" alt="" width="202" height="340"></div>
 
     <footer class="site-footer">&copy; 2026</footer>
 
       <!--JavaScript-->
 
 <script>
-// easter egg: the close box closes Jack's window until the page is reloaded
-document.querySelector('.macwin-close').addEventListener('click', function () { document.querySelector('.macwin').remove(); });
+// Jack's Mac window: beside the heading when there is room, otherwise below it to the right of the button, scaled to fit
+(function () {
+  var home = document.querySelector('.home'), win = document.querySelector('.macwin');
+  if (!home || !win) return;
+  var hello = home.querySelector('.home-hello'), btn = home.querySelector('.resume-btn'), GAP = 16, W = 362;
+  function fit() {
+    home.classList.remove('stacked'); win.style.zoom = ''; win.style.marginRight = '';
+    var r = document.createRange(); r.selectNodeContents(hello);
+    var t = r.getBoundingClientRect(), w = win.getBoundingClientRect();
+    if (t.right + GAP <= w.left) return;
+    home.classList.add('stacked');
+    // the window may use the page's right margin, down to a 12px edge
+    var cs = getComputedStyle(home), pr = parseFloat(cs.paddingRight), edge = Math.min(pr, 12);
+    win.style.marginRight = (edge - pr) + 'px';
+    var wide = home.clientWidth - parseFloat(cs.paddingLeft) - edge - btn.offsetWidth - GAP;
+    var room = innerHeight - win.getBoundingClientRect().top - 56; // keep the whole window on screen, above the footer
+    win.style.zoom = Math.max(0.3, Math.min(1, wide / W, room / 542));
+  }
+  fit(); addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  // easter egg: the close box closes the window until the page is reloaded
+  win.querySelector('.macwin-close').addEventListener('click', function () { win.remove(); removeEventListener('resize', fit); home.classList.remove('stacked'); });
+})();
 </script>
 <script src="header-sound.js"></script>
 </body>
