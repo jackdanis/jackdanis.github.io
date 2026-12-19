@@ -652,7 +652,9 @@ btns.forEach(b => {
   b.el.addEventListener('pointerenter', () => b.hover = true);
   b.el.addEventListener('pointerleave', () => b.hover = false);
 });
-function measure(){ const X = scrollX, Y = scrollY; btns.forEach(b => { const q = b.el.getBoundingClientRect(); b.r = {left: q.left + X, top: q.top + Y, width: q.width, height: q.height}; b.rad = parseFloat(getComputedStyle(b.el).borderTopLeftRadius) || 0; }); }
+// layout box without the live tilt/scale: measuring the transformed button (e.g. while it is
+// shrunk and faded behind an open window) left the shadows too small and in the wrong place
+function measure(){ const X = scrollX, Y = scrollY; btns.forEach(b => { const q = b.slot.getBoundingClientRect(), e = b.el; b.r = {left: q.left + X + e.offsetLeft, top: q.top + Y + e.offsetTop, width: e.offsetWidth, height: e.offsetHeight}; b.rad = parseFloat(getComputedStyle(b.el).borderTopLeftRadius) || 0; }); }
 
 // ---- Mouse + wake trail ----
 const mouse = {x: innerWidth/2, y: innerHeight/2, vx:0, vy:0, in:false};
