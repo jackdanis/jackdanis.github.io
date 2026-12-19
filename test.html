@@ -634,7 +634,8 @@ const K = {
   cell: 4,         // shadow pixel size (px)
   fogEdge: 12,     // width of the edge band where squares live and die (px)
   fogSpeed: 0.35,  // how fast edge squares cycle (and the drip runs down)
-  box: {side: 6, top: 4, bottom: 20}, // shadow boundary beyond each button (px)
+  box: {left: 2, right: 14, top: 2, bottom: 20}, // shadow boundary beyond each button (px): light from the upper left, so it rests right and below
+  shadowShift: 0.5, // how far the tilt nudges the shadow from its centred rest (px per degree)
   shadowStiff: 30, // the shadow's own spring: lower = lazier than the button
   shadowDamp: 9,
   speed: 2,        // transition speed: 1 = original, 2 = twice as fast
@@ -844,11 +845,11 @@ function drawShadow(t){
     const lift = b.lift.p, B = K.box;
     // the boundary follows the button's tilt; downward travel is capped so it
     // doesn't sink far when the cursor is near the top of the page
-    const oy = b.sx.p * 1.4;
-    let w = r.width + B.side * 2, h = r.height + B.top + B.bottom + lift * 4;
-    const cx = r.left + r.width/2 - b.sy.p * 1.4;
+    const oy = b.sx.p * K.shadowShift;
+    let w = r.width + B.left + B.right, h = r.height + B.top + B.bottom + lift * 4;
+    const cx = r.left - B.left + w/2 - b.sy.p * K.shadowShift;
     const cy = r.top - B.top + h/2 + (oy > 0 ? Math.min(oy * 0.35, 4) : oy);
-    let scx = cx, scy = cy, rad = Math.min(h / 2, (b.rad || h / 2) + B.side);
+    let scx = cx, scy = cy, rad = Math.min(h / 2, (b.rad || h / 2) + (B.left + B.right) / 2);
     // coalesce: every boundary slides and grows into the window's
     if (M.m > 0 && M.target){
       const e = ease(M.m), T = M.target, tcy = T.cy + scrollY;
@@ -970,7 +971,7 @@ function runTweens(now){
 }
 function bubbleTarget(el){
   const B = K.box, h = el.offsetHeight + B.top + B.bottom;
-  return {cx: VW / 2, cy: VH / 2 + 28 - el.offsetHeight / 2 - B.top + h / 2, w: el.offsetWidth + B.side * 2, h, r: 32 + B.side};
+  return {cx: VW / 2 + (B.right - B.left) / 2, cy: VH / 2 + 28 - el.offsetHeight / 2 - B.top + h / 2, w: el.offsetWidth + B.left + B.right, h, r: 32 + (B.left + B.right) / 2};
 }
 function openBubble(id, picked){
   const el = document.getElementById(id); if (!el || M.open) return;
