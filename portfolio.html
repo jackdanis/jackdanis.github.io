@@ -114,10 +114,11 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
 .bubble .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .bubble .links .gm{height:48px;padding:0 26px;font-size:17px}
 .bubble .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 4px}
-.bubble .tiles .gm.glass{height:124px;padding:0 10px;font-size:18px;gap:10px}
+.bubble .tiles .gm.glass{height:auto;min-height:124px;padding:14px 10px;font-size:18px;gap:10px}
+.bubble .tiles .gm .yr{font-size:13px;white-space:nowrap;margin-top:-2px}
 .bubble .tiles .gm.glass .ic{width:40px;height:40px}
-.bubble .tiles.small{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bubble .tiles.small .gm.glass{height:auto;aspect-ratio:1;font-size:14px;padding:0 6px;border-radius:18px}
-@media(max-width:700px){.bubble .tiles{gap:10px}.bubble .tiles .gm.glass{height:104px;font-size:14px;gap:8px;border-radius:18px}.bubble .tiles .gm.glass .ic{width:32px;height:32px}.bubble .tiles.small{gap:8px}.bubble .tiles.small .gm.glass{font-size:10px;padding:0 2px;border-radius:14px}}
+.bubble .tiles.small{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bubble .tiles.small .gm.glass{height:auto;min-height:0;aspect-ratio:1;font-size:14px;padding:0 6px;border-radius:18px}
+@media(max-width:700px){.bubble .tiles{gap:10px}.bubble .tiles .gm.glass{min-height:104px;padding:12px 4px;font-size:14px;gap:8px;border-radius:18px}.bubble .tiles .gm .yr{font-size:10.5px}.bubble .tiles .gm.glass .ic{width:32px;height:32px}.bubble .tiles.small{gap:8px}.bubble .tiles.small .gm.glass{font-size:10px;padding:0 2px;border-radius:14px}}
 .bubble .x{position:absolute;top:18px;right:18px;width:44px;height:44px;padding:0;border-radius:50%}
 .bubble .x svg{width:16px;height:16px}
 .gm.x:link,.gm.x{cursor:pointer;border:0}
@@ -349,9 +350,9 @@ main{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-conte
   <div class="cols">
     <div class="copy">
       <div class="tiles">
-        <a class="gm glass" href="#bubble-idtech" data-sub="bubble-idtech"><img class="ic" data-img="images/portfolio/idtech-icon.webp" alt="">iD Tech</a>
-        <a class="gm glass" href="#bubble-ranchbucket" data-sub="bubble-ranchbucket"><img class="ic" data-img="images/portfolio/ranchbucket-icon.webp" alt="">Ranch Bucket Brands</a>
-        <a class="gm glass" href="#bubble-itpartner" data-sub="bubble-itpartner"><img class="ic" data-img="images/portfolio/itpartner-icon.webp" alt="">IT Partner</a>
+        <a class="gm glass" href="#bubble-idtech" data-sub="bubble-idtech"><img class="ic" data-img="images/portfolio/idtech-icon.webp" alt=""><span class="nm">iD Tech</span><span class="yr">Jun – Aug 2024</span></a>
+        <a class="gm glass" href="#bubble-ranchbucket" data-sub="bubble-ranchbucket"><img class="ic" data-img="images/portfolio/ranchbucket-icon.webp" alt=""><span class="nm">Ranch Bucket Brands</span><span class="yr">Jul – Aug 2022</span></a>
+        <a class="gm glass" href="#bubble-itpartner" data-sub="bubble-itpartner"><img class="ic" data-img="images/portfolio/itpartner-icon.webp" alt=""><span class="nm">IT Partner</span><span class="yr">Jun – Aug 2022</span></a>
       </div>
       <div class="shots"><div class="shot">Image</div><div class="shot">Image</div><div class="shot">Image</div></div>
     </div>
