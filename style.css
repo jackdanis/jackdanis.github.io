@@ -822,18 +822,21 @@ a.resumebtn {
 .macwin-close { position: absolute; left: 12px; top: 4px; width: 11px; height: 11px; border: 1px solid #000; background: #fff; box-sizing: border-box; box-shadow: 0 0 0 3px #fff; }
 .macwin-title { padding: 0 8px; background: #fff; font-family: var(--font-family); font-size: 13px; line-height: 20px; }
 .macwin-body { position: relative; height: 520px; overflow: hidden; }
-.lean, .lean-corner img { display: block; image-rendering: pixelated; pointer-events: none; }
+.lean { display: block; image-rendering: pixelated; pointer-events: none; }
 .lean { position: absolute; right: 0; bottom: -14px; }
 /* his fingers curl over the window's bottom frame while the thumb stays behind it (same pixels as the cutout, drawn above the border) */
 .lean-hand { position: absolute; right: 262px; bottom: -14px; z-index: 1; display: block; image-rendering: pixelated; pointer-events: none; }
-/* the phone cutout hangs off the screen edge, so the box crops what would overflow */
-.lean-corner { display: none; position: absolute; right: 0; bottom: 0; width: 187px; height: 317px; overflow: hidden; }
+/* easter egg: the close box really closes the window (until reload); bigger invisible hit area */
+.macwin-close::after { content: ""; position: absolute; inset: -6px; cursor: default; }
+/* when the window would run into the heading, it drops below the text, right of the button, scaled to fit (zoom set by script) */
+.home.stacked { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-content: start; column-gap: 16px; }
+.home.stacked .home-hello { grid-column: 1 / -1; }
+.home.stacked .resume-btn { align-self: start; }
+.home.stacked .macwin { position: relative; right: auto; top: auto; transform: none; justify-self: end; align-self: start; margin-top: 16px; }
 
 @media (max-width: 1200px) {
   .home { justify-content: flex-start; gap: 18px; padding-top: 120px; }
   .resume-btn { margin-top: 16px; padding: 0 24px; font-size: 16px; }
-  .macwin { display: none; }
-  .lean-corner { display: block; }
 }
 @media (max-width: 720px) {
   .home-hello { font-size: 36px; line-height: 1.1; }
