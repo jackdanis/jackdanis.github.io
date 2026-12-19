@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jack Danis @ GitHub</title>
-    <link rel="stylesheet" href="style.css?v=20261219e">
+    <link rel="stylesheet" href="style.css?v=20261219f">
     <link rel="stylesheet" href="header.css?v=20261219">
 </head>
 <body class="home-page">
@@ -40,9 +40,9 @@
 (function () {
   var home = document.querySelector('.home'), win = document.querySelector('.macwin');
   if (!home || !win) return;
-  var hello = home.querySelector('.home-hello'), btn = home.querySelector('.resume-btn'), GAP = 16, W = 362;
+  var hello = home.querySelector('.home-hello'), btn = home.querySelector('.resume-btn'), GAP = 16, W = 362, H = 542;
   function fit() {
-    home.classList.remove('stacked'); win.style.zoom = ''; win.style.marginRight = '';
+    home.classList.remove('stacked', 'column'); win.style.transform = win.style.margin = btn.style.marginRight = '';
     var r = document.createRange(); r.selectNodeContents(hello);
     var t = r.getBoundingClientRect(), w = win.getBoundingClientRect();
     if (t.right + GAP <= w.left) return;
@@ -52,12 +52,23 @@
     win.style.marginRight = (edge - pr) + 'px';
     var wide = home.clientWidth - parseFloat(cs.paddingLeft) - edge - btn.offsetWidth - GAP;
     var room = innerHeight - win.getBoundingClientRect().top - 56; // keep the whole window on screen, above the footer
-    win.style.zoom = Math.max(0.3, Math.min(1, wide / W, room / 542));
+    var s = Math.min(1, wide / W, room / H);
+    if (s < 0.6) {
+      // phones: the window keeps the size it would have beside the button, and the button moves below it
+      home.classList.add('column');
+      btn.style.marginRight = win.style.marginRight; // right edge lines up with the window
+      s = Math.min(1, wide / W);
+    }
+    // scale smoothly with a transform (Safari handles it the same as other browsers), then
+    // pull the margins in so the page only reserves the scaled size
+    win.style.transform = 'scale(' + s + ')';
+    win.style.marginLeft = -(W * (1 - s)) + 'px';
+    win.style.marginBottom = -(H * (1 - s)) + 'px';
   }
   fit(); addEventListener('resize', fit);
   if (document.fonts) document.fonts.ready.then(fit);
   // easter egg: the close box closes the window until the page is reloaded
-  win.querySelector('.macwin-close').addEventListener('click', function () { win.remove(); removeEventListener('resize', fit); home.classList.remove('stacked'); });
+  win.querySelector('.macwin-close').addEventListener('click', function () { win.remove(); removeEventListener('resize', fit); home.classList.remove('stacked', 'column'); });
 })();
 </script>
 <script src="header-sound.js"></script>
